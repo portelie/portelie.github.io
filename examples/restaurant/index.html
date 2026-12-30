@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>піч — бістро з відкритою кухнею в Києві</title>
+<meta name="description" content="піч — невелике бістро з відкритою кухнею: щоденне меню з ринку, шість столиків, одна зміна. Бронювання столу та меню на сьогодні.">
+<meta property="og:title" content="піч — бістро з відкритою кухнею">
+<meta property="og:description" content="Щоденне меню з ринку, шість столиків і пас, за яким видно, як народжується кожна страва.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f1ebdf;
+  --paper-2:#f8f3e8;
+  --ticket:#fbf7ec;
+  --ink:#221c16;
+  --ink-2:#57493a;
+  --muted:#7c6b58;
+  --line:rgba(34,28,22,.13);
+  --line-2:rgba(34,28,22,.24);
+  --ember:#b23a1a;
+  --ember-ink:#8e2b10;
+  --steel:#2a2622;
+  --steel-2:#37322c;
+  --steel-line:rgba(255,255,255,.08);
+  --font:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",monospace;
+  --hand:"Caveat","Segoe Script",cursive;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --shadow-s:0 1px 2px rgba(34,28,22,.06);
+  --shadow-m:0 14px 28px -20px rgba(34,28,22,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:radial-gradient(rgba(34,28,22,.055) 1px,transparent 1px);
+  background-size:24px 24px;
+  pointer-events:none;
+  z-index:-1;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1160px,100%);margin:0 auto;padding:0 24px}
+@media (min-width:900px){.wrap{padding:0 40px}}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:4px;z-index:30}
+.skip:focus{left:8px}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(241,235,223,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.head-row{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:28px;height:28px;flex:none;color:var(--ember)}
+.brand-name{font-family:var(--display);font-size:30px;font-weight:600;line-height:1;letter-spacing:-.01em;padding-bottom:4px}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a.nav-link{text-decoration:none;font-size:14px;color:var(--ink-2);transition:color .16s var(--ease)}
+.nav a.nav-link:hover{color:var(--ink)}
+.menu-btn{display:none;height:36px;width:36px;align-items:center;justify-content:center;background:var(--paper-2);border:1px solid var(--line-2);border-radius:8px;cursor:pointer}
+.menu-btn svg{width:18px;height:18px}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav{position:absolute;top:72px;left:0;right:0;background:var(--paper-2);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 16px;display:none}
+  .nav.open{display:flex}
+  .nav a.nav-link{padding:12px 0;font-size:16px;border-bottom:1px solid var(--line)}
+  .nav .btn{margin-top:12px}
+}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;font:500 15px/1 var(--font);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease),transform .1s var(--ease)}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--ember);color:#fff}
+.btn-primary:hover{background:var(--ember-ink)}
+.btn-secondary{background:var(--paper-2);border-color:var(--line-2);color:var(--ink)}
+.btn-secondary:hover{border-color:var(--ink-2)}
+.btn-sm{height:36px;padding:0 14px;font-size:14px}
+.btn[disabled]{opacity:.6;cursor:default}
+
+/* Hero */
+.hero{padding:48px 0 80px}
+@media (min-width:900px){.hero{padding:56px 0 96px;min-height:calc(100vh - 72px);display:flex;align-items:center}}
+.hero-grid{display:grid;gap:48px;align-items:center}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.02fr .98fr;gap:64px}}
+.hero-copy{animation:rise .5s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 0 20px}
+.hero h1{margin:0 0 20px;font-family:var(--display);font-size:clamp(44px,6vw,76px);line-height:1.02;font-weight:500;letter-spacing:-.02em;max-width:11ch}
+.hero .lead{font-size:18px;line-height:1.55;color:var(--ink-2);max-width:34rem;margin:0 0 28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.hero-facts li{display:flex;align-items:center;gap:8px}
+.hero-facts .dot{width:7px;height:7px;border-radius:50%;background:var(--ember);flex:none}
+
+/* Pass scene */
+.pass{
+  position:relative;
+  background:var(--steel);
+  background-image:linear-gradient(var(--steel-line) 1px,transparent 1px),linear-gradient(90deg,var(--steel-line) 1px,transparent 1px);
+  background-size:72px 72px;
+  border-radius:16px;
+  padding:0 0 0;
+  overflow:hidden;
+  box-shadow:0 24px 48px -32px rgba(34,28,22,.55);
+  animation:rise .55s .08s var(--ease) both;
+}
+.pass-rail{position:relative;padding:36px 24px 24px;min-height:520px}
+.rail-bar{position:absolute;left:0;right:0;top:56px;height:8px;background:linear-gradient(180deg,#8d8a84,#5a5650 55%,#3f3b36);border-top:1px solid rgba(255,255,255,.22);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.rail-bar::before,.rail-bar::after{content:"";position:absolute;top:-10px;width:14px;height:26px;background:#4a4640;border-radius:3px}
+.rail-bar::before{left:10px}
+.rail-bar::after{right:10px}
+.chits{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding-top:44px}
+.pass-chit{position:relative;background:var(--ticket);border-radius:3px;padding:16px 14px 14px;box-shadow:0 10px 20px -12px rgba(0,0,0,.6),0 1px 0 rgba(0,0,0,.2);color:var(--ink)}
+.pass-chit::before{content:"";position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:14px;height:30px;background:linear-gradient(180deg,#a8a49c,#6f6a63);border-radius:2px 2px 0 0;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.pass-chit::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background-image:radial-gradient(circle at 5px 0,transparent 3px,var(--ticket) 3.5px);background-size:10px 6px;border-radius:3px 3px 0 0}
+.pass-chit .p-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-bottom:6px}
+.pass-chit h3{margin:0 0 4px;font-family:var(--display);font-size:22px;line-height:1.08;font-weight:600;letter-spacing:-.01em}
+.pass-chit p{margin:0;font-size:12.5px;line-height:1.4;color:var(--ink-2)}
+.pass-chit .p-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-family:var(--mono);font-size:13px;font-weight:500}
+.stamp{font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.04em;color:var(--ember);border:1.5px solid var(--ember);border-radius:3px;padding:2px 5px;transform:rotate(-5deg);opacity:.85;white-space:nowrap}
+.pass-chit.t1{transform:rotate(-1.4deg)}
+.pass-chit.t2{transform:rotate(1.2deg);margin-top:10px}
+.pass-chit.t3{transform:rotate(.8deg)}
+.pass-chit.t4{transform:rotate(-1deg)}
+.pass-chit.t3::before,.pass-chit.t4::before{display:none}
+.pass-note{position:absolute;right:18px;bottom:16px;font-family:var(--hand);font-size:21px;line-height:1.1;color:#f0d9a8;transform:rotate(-3deg);opacity:.9}
+.pass-counter{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:16px 24px 20px;border-top:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#312c27,#241f1b)}
+.pass-counter .pc-label{font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.5}
+.pass-counter .pc-label strong{display:block;color:#f3ead9;font-weight:500;font-size:12.5px}
+.bell{width:56px;height:52px;flex:none}
+@media (max-width:520px){
+  .pass-rail{padding:32px 16px 16px;min-height:0}
+  .chits{gap:12px}
+  .pass-chit{padding:14px 12px 12px}
+  .pass-chit h3{font-size:19px}
+  .pass-chit p{display:none}
+  .pass-note{display:none}
+}
+
+/* Sections */
+section{padding:80px 0;border-top:1px solid var(--line)}
+@media (min-width:900px){section{padding:104px 0}}
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 40px;margin-bottom:40px}
+.section-head h2{margin:0;font-family:var(--display);font-size:clamp(32px,4vw,48px);line-height:1.05;font-weight:500;letter-spacing:-.02em}
+.section-head p{margin:0;color:var(--muted);font-size:15px;max-width:36rem;line-height:1.55}
+.section-kicker{font-family:var(--mono);font-size:12.5px;color:var(--ember);margin:0 0 12px;display:block}
+
+/* Menu chits */
+.menu-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.chit{perspective:1400px;background:none;border:0;padding:0;height:252px;width:100%;cursor:pointer;text-align:left;font-family:inherit}
+.chit-inner{position:relative;display:block;height:100%;transform-style:preserve-3d;transition:transform .42s var(--ease)}
+.chit[aria-pressed="true"] .chit-inner{transform:rotateY(180deg)}
+.chit-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;background:var(--ticket);border:1px solid rgba(34,28,22,.16);border-radius:4px;padding:16px;box-shadow:var(--shadow-s),var(--shadow-m);overflow:hidden}
+.chit-face::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background-image:radial-gradient(circle at 6px 0,transparent 4px,var(--paper) 4.5px);background-size:12px 8px}
+.chit-meta{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:6px 0 10px}
+.chit-front h3{margin:0 0 6px;font-family:var(--display);font-size:25px;line-height:1.06;font-weight:600;letter-spacing:-.01em}
+.chit-front p{margin:0;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.chit-bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px dashed rgba(34,28,22,.2)}
+.chit-price{font-family:var(--mono);font-size:14px;font-weight:500}
+.chit-hint{font-family:var(--mono);font-size:10.5px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.chit-hint svg{width:12px;height:12px}
+.chit-back{transform:rotateY(180deg);background:var(--paper-2)}
+.chit-back h4{margin:6px 0 8px;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ember)}
+.chit-back ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.chit-back ul li{padding-left:14px;position:relative}
+.chit-back ul li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--ember);opacity:.7}
+.chit-back .chef-note{font-family:var(--hand);font-size:19px;line-height:1.15;color:var(--ink);margin:0 0 8px}
+.chit-back .chit-bottom{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+
+/* Kitchen */
+.kitchen-grid{display:grid;gap:40px;align-items:start}
+@media (min-width:900px){.kitchen-grid{grid-template-columns:1.05fr .95fr;gap:64px}}
+.day-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
+.day-list li{display:grid;grid-template-columns:76px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.day-list time{font-family:var(--mono);font-size:12.5px;color:var(--ember);padding-top:2px}
+.day-list h3{margin:0 0 2px;font-size:15.5px;font-weight:500}
+.day-list p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.chef-card{background:var(--steel);color:#f1e9da;border-radius:16px;padding:28px;box-shadow:0 20px 40px -30px rgba(34,28,22,.6)}
+.chef-card .cc-kicker{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.5);margin:0 0 16px}
+.chef-quote{margin:0 0 20px;font-family:var(--display);font-size:28px;line-height:1.14;font-weight:500;letter-spacing:-.01em}
+.chef-who{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.chef-initials{width:40px;height:40px;border-radius:50%;background:var(--ember);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:500;flex:none}
+.chef-who div{font-size:14px;line-height:1.35}
+.chef-who span{display:block;font-size:12.5px;color:rgba(255,255,255,.55)}
+.kitchen-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.kitchen-stats div{border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+.kitchen-stats strong{display:block;font-family:var(--mono);font-size:22px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+.kitchen-stats span{font-size:12px;color:rgba(255,255,255,.55)}
+
+/* Hall */
+.hall-grid{display:grid;gap:40px;align-items:center}
+@media (min-width:900px){.hall-grid{grid-template-columns:.95fr 1.05fr;gap:64px}}
+.plan{background:var(--paper-2);border:1px solid var(--line-2);border-radius:16px;padding:24px}
+.plan svg{width:100%;height:auto}
+.plan-cap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.seat-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
+.seat-list li{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.seat-num{font-family:var(--mono);font-size:12px;color:var(--ember);padding-top:3px}
+.seat-list h3{margin:0 0 3px;font-size:16px;font-weight:500}
+.seat-list p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2);max-width:32rem}
+.seat-meta{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;white-space:nowrap;padding-top:3px}
+
+/* Booking */
+.booking-grid{display:grid;gap:32px;align-items:start}
+@media (min-width:900px){.booking-grid{grid-template-columns:1fr 1fr;gap:64px}}
+.book-form{display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field label{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.field input,.field select{height:44px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:var(--paper-2);font:400 15px var(--font);color:var(--ink);width:100%;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.field input:hover,.field select:hover{border-color:var(--ink-2)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.book-note{margin:0;font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.5}
+.book-status{margin:0;font-size:14px;color:var(--ink-2);min-height:20px}
+.ticket-preview{background:var(--ticket);border:1px solid rgba(34,28,22,.16);border-radius:4px;padding:24px;box-shadow:var(--shadow-s),var(--shadow-m);position:relative;max-width:420px;justify-self:start;width:100%}
+.ticket-preview::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background-image:radial-gradient(circle at 6px 0,transparent 4px,var(--paper) 4.5px);background-size:12px 8px}
+.tp-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);margin:6px 0 16px}
+.ticket-preview h3{margin:0 0 16px;font-family:var(--display);font-size:30px;line-height:1.05;font-weight:600}
+.tp-lines{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.tp-lines li{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding-bottom:8px;border-bottom:1px dashed rgba(34,28,22,.18)}
+.tp-lines span:first-child{font-family:var(--mono);font-size:11.5px;color:var(--muted);padding-top:2px}
+.tp-lines span:last-child{font-weight:500;text-align:right}
+.tp-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px}
+.tp-stamp{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ember);border:2px solid var(--ember);border-radius:4px;padding:5px 9px;transform:rotate(-4deg);display:inline-block}
+.ticket-preview.stamped .tp-stamp{animation:stamp .22s var(--ease)}
+@keyframes stamp{from{transform:rotate(-4deg) scale(1.18);opacity:.4}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.tp-foot{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:12px 0 0}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:40px 0 48px}
+.foot-grid{display:grid;gap:24px}
+@media (min-width:760px){.foot-grid{grid-template-columns:1.2fr .8fr .8fr;gap:40px}}
+.foot-brand .brand-name{font-size:32px}
+.foot-brand p{margin:8px 0 0;font-size:13.5px;color:var(--muted);max-width:26rem;line-height:1.5}
+.foot-col h4{margin:0 0 8px;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted)}
+.foot-col p,.foot-col a{margin:0;font-size:13.5px;color:var(--ink-2);text-decoration:none;line-height:1.6}
+.foot-col a:hover{color:var(--ink)}
+.foot-demo{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">До вмісту</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="піч — на головну">
+      <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M14 3c3.2 4.6 6.4 7.6 6.4 12.4A6.4 6.4 0 0 1 14 21.8a6.4 6.4 0 0 1-6.4-6.4C7.6 10.6 10.8 7.6 14 3Z" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M14 12.2c1.5 2.1 2.8 3.5 2.8 5.6a2.8 2.8 0 0 1-5.6 0c0-2.1 1.3-3.5 2.8-5.6Z" fill="currentColor"/>
+        <path d="M5 25h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">піч</span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Основна навігація">
+      <a class="nav-link" href="#menu">Меню</a>
+      <a class="nav-link" href="#kitchen">Кухня</a>
+      <a class="nav-link" href="#hall">Зала</a>
+      <a class="nav-link" href="#booking">Бронювання</a>
+      <a class="btn btn-primary btn-sm" href="#booking">Забронювати стіл</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">відкрита кухня · 24 місця · Київ</p>
+        <h1>Сідайте ближче до плити</h1>
+        <p class="lead">Невелике бістро з відкритою кухнею: шість столиків, одна зміна і меню, яке пишемо о 7:40, коли повертаємось із ринку.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">Забронювати стіл</a>
+          <a class="btn btn-secondary" href="#menu">Меню на сьогодні</a>
+        </div>
+        <ul class="hero-facts">
+          <li><span class="dot" aria-hidden="true"></span>меню з ринку щодня</li>
+          <li>6 столиків</li>
+          <li>пас за 2 метри від столу</li>
+          <li>вт–нд, 12:00–23:00</li>
+        </ul>
+      </div>
+
+      <div class="pass" aria-label="Кухонний пас: сьогоднішні тікети меню">
+        <div class="pass-rail">
+          <div class="rail-bar" aria-hidden="true"></div>
+          <div class="chits">
+            <div class="pass-chit t1">
+              <div class="p-top"><span>пас · 07:40</span><span>№ 041</span></div>
+              <h3>Борщ із копченими сливами</h3>
+              <p>Яловичий бульйон, буряк, копчені сливи, сметана з хроном</p>
+              <div class="p-bottom"><span>210 ₴</span><span class="stamp">на кухню</span></div>
+            </div>
+            <div class="pass-chit t2">
+              <div class="p-top"><span>пас · 07:40</span><span>№ 042</span></div>
+              <h3>Качка з печі з айвою</h3>
+              <p>Половинка качки, печена айва, шавлія, соус із кісток</p>
+              <div class="p-bottom"><span>340 ₴</span><span class="stamp">на кухню</span></div>
+            </div>
+            <div class="pass-chit t3">
+              <div class="p-top"><span>пас · 07:40</span><span>№ 043</span></div>
+              <h3>Вареники з лісовими грибами</h3>
+              <p>Білі гриби, лисички, смажена цибуля, сметана</p>
+              <div class="p-bottom"><span>185 ₴</span><span class="stamp">на кухню</span></div>
+            </div>
+            <div class="pass-chit t4">
+              <div class="p-top"><span>пас · 07:40</span><span>№ 044</span></div>
+              <h3>Сирники з печеною грушею</h3>
+              <p>Кисломолочний сир, груша в меду, сметана, кедрові горіхи</p>
+              <div class="p-bottom"><span>140 ₴</span><span class="stamp">на кухню</span></div>
+            </div>
+          </div>
+          <span class="pass-note" aria-hidden="true">качка — ще 20 хв</span>
+        </div>
+        <div class="pass-counter">
+          <div class="pc-label"><strong>Пас · 17:42</strong>замовлення йдуть у зал по одному</div>
+          <svg class="bell" viewBox="0 0 56 52" fill="none" aria-hidden="true">
+            <ellipse cx="28" cy="44" rx="22" ry="5" fill="#15120f"/>
+            <path d="M10 40c0-11 8-20 18-20s18 9 18 20H10Z" fill="#c9c4ba"/>
+            <path d="M14 40c0-8.4 5.8-15.4 13.4-16.8C22 25.4 17.2 32 16.6 40H14Z" fill="#eeeae1"/>
+            <rect x="25" y="15" width="6" height="6" rx="1.5" fill="#8f897f"/>
+            <rect x="8" y="40" width="40" height="4" rx="2" fill="#a8a299"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">сьогодні на пасі</span>
+          <h2>Меню на тікетах</h2>
+        </div>
+        <p>Шість позицій, які змінюються щодня. Натисніть на тікет — на звороті видно, звідки продукти і що каже кухня.</p>
+      </div>
+
+      <div class="menu-grid">
+        <button class="chit" type="button" aria-pressed="false" aria-label="Тікет 041: Борщ із копченими сливами, 210 ₴. Показати, звідки продукти">
+          <span class="chit-inner">
+            <span class="chit-face chit-front">
+              <span class="chit-meta"><span>№ 041 · з печі</span><span>07:40</span></span>
+              <h3>Борщ із копченими сливами</h3>
+              <p>Яловичий бульйон, буряк, копчені сливи, сметана з хроном</p>
+              <span class="chit-bottom">
+                <span class="chit-price">210 ₴</span>
+                <span class="chit-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>звідки продукти</span>
+              </span>
+            </span>
+            <span class="chit-face chit-back">
+              <span class="chit-meta"><span>№ 041 · звідки</span><span>з печі</span></span>
+              <h4>Звідки продукти</h4>
+              <ul>
+                <li>Буряк — ферма «Сонячна долина», Бровари</li>
+                <li>Яловичина — «М'ясний двір», Київ</li>
+                <li>Сливи коптимо самі на вишневій трісці</li>
+              </ul>
+              <span class="chef-note">«Варимо з вечора, настоюється 12 годин»</span>
+              <span class="chit-bottom"><span>натисніть, щоб повернути</span><span>пас</span></span>
+            </span>
+          </span>
+        </button>
+
+        <button class="chit" type="button" aria-pressed="false" aria-label="Тікет 042: Качка з печі з айвою, 340 ₴. Показати, звідки продукти">
+          <span class="chit-inner">
+            <span class="chit-face chit-front">
+              <span class="chit-meta"><span>№ 042 · з печі</span><span>07:40</span></span>
+              <h3>Качка з печі з айвою</h3>
+              <p>Половинка качки, печена айва, шавлія, соус із печених кісток</p>
+              <span class="chit-bottom">
+                <span class="chit-price">340 ₴</span>
+                <span class="chit-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>звідки продукти</span>
+              </span>
+            </span>
+            <span class="chit-face chit-back">
+              <span class="chit-meta"><span>№ 042 · звідки</span><span>з печі</span></span>
+              <h4>Звідки продукти</h4>
+              <ul>
+                <li>Качка — ферма «Гусинці», Чернігівщина</li>
+                <li>Айва — сад у Межигір'ї</li>
+                <li>Шавлія — наша грядка за кухнею</li>
+              </ul>
+              <span class="chef-note">«Ставимо в піч о 17:00, чекайте 25 хв»</span>
+              <span class="chit-bottom"><span>натисніть, щоб повернути</span><span>пас</span></span>
+            </span>
+          </span>
+        </button>
+
+        <button class="chit" type="button" aria-pressed="false" aria-label="Тікет 043: Вареники з лісовими грибами, 185 ₴. Показати, звідки продукти">
+          <span class="chit-inner">
+            <span class="chit-face chit-front">
+              <span class="chit-meta"><span>№ 043 · з пательні</span><span>07:40</span></span>
+              <h3>Вареники з лісовими грибами</h3>
+              <p>Білі гриби, лисички, смажена цибуля, сметана, зелень</p>
+              <span class="chit-bottom">
+                <span class="chit-price">185 ₴</span>
+                <span class="chit-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>звідки продукти</span>
+              </span>
+            </span>
+            <span class="chit-face chit-back">
+              <span class="chit-meta"><span>№ 043 · звідки</span><span>з пательні</span></span>
+              <h4>Звідки продукти</h4>
+              <ul>
+                <li>Гриби — сушені з Карпат, Долина</li>
+                <li>Борошно — млин «Калина», Житомирщина</li>
+                <li>Цибуля — ринок на Оболоні</li>
+              </ul>
+              <span class="chef-note">«Ліпимо вручну щоранку, 120 штук»</span>
+              <span class="chit-bottom"><span>натисніть, щоб повернути</span><span>пас</span></span>
+            </span>
+          </span>
+        </button>
+
+        <button class="chit" type="button" aria-pressed="false" aria-label="Тікет 044: Деруни зі шкварками та сметаною, 160 ₴. Показати, звідки продукти">
+          <span class="chit-inner">
+            <span class="chit-face chit-front">
+              <span class="chit-meta"><span>№ 044 · з пательні</span><span>07:40</span></span>
+              <h3>Деруни зі шкварками та сметаною</h3>
+              <p>Картопля, цибуля, шкварки з білого сала, сметана, кріп</p>
+              <span class="chit-bottom">
+                <span class="chit-price">160 ₴</span>
+                <span class="chit-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>звідки продукти</span>
+              </span>
+            </span>
+            <span class="chit-face chit-back">
+              <span class="chit-meta"><span>№ 044 · звідки</span><span>з пательні</span></span>
+              <h4>Звідки продукти</h4>
+              <ul>
+                <li>Картопля — ферма «Полісся», Олевськ</li>
+                <li>Сало — «М'ясний двір», Київ</li>
+                <li>Сметана — молочна ферма «Роса», Біла Церква</li>
+              </ul>
+              <span class="chef-note">«Тремо картоплю прямо перед подачею»</span>
+              <span class="chit-bottom"><span>натисніть, щоб повернути</span><span>пас</span></span>
+            </span>
+          </span>
+        </button>
+
+        <button class="chit" type="button" aria-pressed="false" aria-label="Тікет 045: Сирна тарілка з медом і горіхами, 240 ₴. Показати, звідки продукти">
+          <span class="chit-inner">
+            <span class="chit-face chit-front">
+              <span class="chit-meta"><span>№ 045 · холодне</span><span>07:40</span></span>
+              <h3>Сирна тарілка з медом і горіхами</h3>
+              <p>Козиний сир, бринза, мед із липою, волоські горіхи, хліб з печі</p>
+              <span class="chit-bottom">
+                <span class="chit-price">240 ₴</span>
+                <span class="chit-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>звідки продукти</span>
+              </span>
+            </span>
+            <span class="chit-face chit-back">
+              <span class="chit-meta"><span>№ 045 · звідки</span><span>холодне</span></span>
+              <h4>Звідки продукти</h4>
+              <ul>
+                <li>Козиний сир — ферма «Сонячна долина»</li>
+                <li>Бринза — «Карпатська отара», Закарпаття</li>
+                <li>Мед — пасіка на Вінниччині</li>
+              </ul>
+              <span class="chef-note">«Подаємо з теплим хлібом з печі»</span>
+              <span class="chit-bottom"><span>натисніть, щоб повернути</span><span>пас</span></span>
+            </span>
+          </span>
+        </button>
+
+        <button class="chit" type="button" aria-pressed="false" aria-label="Тікет 046: Сирники з печеною грушею, 140 ₴. Показати, звідки продукти">
+          <span class="chit-inner">
+            <span class="chit-face chit-front">
+              <span class="chit-meta"><span>№ 046 · солодке</span><span>07:40</span></span>
+              <h3>Сирники з печеною грушею</h3>
+              <p>Кисломолочний сир, груша в меду, сметана, кедрові горіхи</p>
+              <span class="chit-bottom">
+                <span class="chit-price">140 ₴</span>
+                <span class="chit-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>звідки продукти</span>
+              </span>
+            </span>
+            <span class="chit-face chit-back">
+              <span class="chit-meta"><span>№ 046 · звідки</span><span>солодке</span></span>
+              <h4>Звідки продукти</h4>
+              <ul>
+                <li>Сир — молочна ферма «Роса», Біла Церква</li>
+                <li>Груша — сад у Межигір'ї</li>
+                <li>Мед — пасіка на Вінниччині</li>
+              </ul>
+              <span class="chef-note">«Смажимо на вершковому маслі, 8 хв»</span>
+              <span class="chit-bottom"><span>натисніть, щоб повернути</span><span>пас</span></span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="kitchen">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">кухня без перегородки</span>
+          <h2>Один день на пасі</h2>
+        </div>
+        <p>Пас — це стійка між плитою і залом, два метри від першого столика. Звідси видно, як народжується кожна страва, і чути, коли кажуть «стіл 4 — готово».</p>
+      </div>
+      <div class="kitchen-grid">
+        <ol class="day-list">
+          <li><time>06:30</time><div><h3>Ринок на Оболоні</h3><p>Купуємо овочі, зелень і рибу, поки є найкраще. Решта меню залежить від того, що привезли.</p></div></li>
+          <li><time>09:00</time><div><h3>Заготівля</h3><p>Бульйони, соуси, маринади. Борщ ставимо на плиту з вечора, щоб настоявся до обіду.</p></div></li>
+          <li><time>12:00</time><div><h3>Обід</h3><p>Два супи, три основні страви і салат із того, що є. Без запису, поки є вільні столики.</p></div></li>
+          <li><time>17:00</time><div><h3>Вечеря</h3><p>Запалюємо піч. Качка, ребра і хліб ідуть у чергу, пас переходить на тікети.</p></div></li>
+          <li><time>22:30</time><div><h3>Останнє замовлення</h3><p>Кухня закривається о 23:00. Хліб на завтра ставимо вже без гостей.</p></div></li>
+        </ol>
+        <aside class="chef-card" aria-label="Шеф-кухар про кухню">
+          <p class="cc-kicker">шеф-кухар · пас № 1</p>
+          <p class="chef-quote">«Меню не пишемо наперед. Що привіз ринок — те й на пасі. Тому в нас немає фірмової страви, є фірмова кухня».</p>
+          <div class="chef-who">
+            <span class="chef-initials" aria-hidden="true">ОГ</span>
+            <div>Остап Гриценко<span>шеф-кухар, стоїть за пательнею з 17:00</span></div>
+          </div>
+          <div class="kitchen-stats">
+            <div><strong>24</strong><span>місця в залі</span></div>
+            <div><strong>6</strong><span>столиків</span></div>
+            <div><strong>1</strong><span>зміна на день</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="hall">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">зала</span>
+          <h2>Шість столиків навколо кухні</h2>
+        </div>
+        <p>Зала маленька, тому кожен столик має свій характер. Найближчий до пасу — для тих, хто любить дивитися на вогонь.</p>
+      </div>
+      <div class="hall-grid">
+        <figure class="plan" aria-label="План зали: шість столиків навколо відкритої кухні">
+          <svg viewBox="0 0 520 380" fill="none" role="img" aria-label="План зали з відкритою кухнею вгорі та шістьма столиками">
+            <rect x="20" y="20" width="480" height="340" rx="4" stroke="#221c16" stroke-opacity=".55" stroke-width="1.5"/>
+            <rect x="20" y="20" width="480" height="64" fill="#2a2622"/>
+            <text x="36" y="46" font-family="IBM Plex Mono, monospace" font-size="10" fill="#f1ebdf" opacity=".75">ВІДКРИТА КУХНЯ · ПАС</text>
+            <text x="36" y="64" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e07a52">ПІЧ · ПАТЕЛЬНІ · МИЙКА</text>
+            <line x1="20" y1="84" x2="500" y2="84" stroke="#221c16" stroke-opacity=".3" stroke-dasharray="4 4"/>
+            <rect x="196" y="84" width="128" height="10" fill="#b23a1a" opacity=".9"/>
+            <text x="260" y="110" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7c6b58">пас</text>
+            <g stroke="#221c16" stroke-width="1.5">
+              <circle cx="96" cy="150" r="24"/>
+              <line x1="66" y1="150" x2="72" y2="150"/><line x1="120" y1="150" x2="126" y2="150"/>
+              <circle cx="408" cy="146" r="28"/>
+              <line x1="372" y1="128" x2="378" y2="132"/><line x1="372" y1="164" x2="378" y2="160"/>
+              <line x1="438" y1="128" x2="432" y2="132"/><line x1="438" y1="164" x2="432" y2="160"/>
+              <circle cx="408" cy="238" r="28"/>
+              <line x1="372" y1="220" x2="378" y2="224"/><line x1="372" y1="256" x2="378" y2="252"/>
+              <line x1="438" y1="220" x2="432" y2="224"/><line x1="438" y1="256" x2="432" y2="252"/>
+              <circle cx="96" cy="238" r="24"/>
+              <line x1="66" y1="238" x2="72" y2="238"/><line x1="120" y1="238" x2="126" y2="238"/>
+              <circle cx="252" cy="254" r="28"/>
+              <line x1="216" y1="236" x2="222" y2="240"/><line x1="216" y1="272" x2="222" y2="268"/>
+              <line x1="282" y1="236" x2="276" y2="240"/><line x1="282" y1="272" x2="276" y2="268"/>
+            </g>
+            <rect x="196" y="128" width="128" height="52" rx="3" stroke="#b23a1a" stroke-width="2"/>
+            <text x="96" y="154" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#221c16">1</text>
+            <text x="408" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#221c16">2</text>
+            <text x="408" y="242" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#221c16">3</text>
+            <text x="96" y="242" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#221c16">4</text>
+            <text x="260" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#b23a1a">5 · спільний</text>
+            <text x="260" y="166" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#b23a1a">8 місць</text>
+            <text x="252" y="258" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#221c16">6</text>
+            <rect x="150" y="306" width="220" height="26" rx="2" stroke="#221c16" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="260" y="323" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7c6b58">вхід із вулиці</text>
+            <path d="M260 352v-18m0 0-5 6m5-6 5 6" stroke="#221c16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <figcaption class="plan-cap"><span>схема зали · 6 столиків · 24 місця</span><span>1 клітинка ≈ 1 м</span></figcaption>
+        </figure>
+        <ul class="seat-list">
+          <li>
+            <span class="seat-num">01</span>
+            <div><h3>Стіл біля печі</h3><p>Найгарячіше місце в залі: видно, як шеф ставить качку в піч і знімає пательню з вогню.</p></div>
+            <span class="seat-meta">столик 1 · 2 місця</span>
+          </li>
+          <li>
+            <span class="seat-num">02</span>
+            <div><h3>Столики біля вікна</h3><p>Тихий кут для довгої вечері: видно Поділ, а пас — за два кроки, тож страви приїжджають гарячими.</p></div>
+            <span class="seat-meta">столики 2 і 3 · 4 + 4 місця</span>
+          </li>
+          <li>
+            <span class="seat-num">03</span>
+            <div><h3>Спільний стіл на пасі</h3><p>Вісім місць просто перед кухнею. Сюди сідають компаніями і замовляють усе меню навпіл.</p></div>
+            <span class="seat-meta">столик 5 · 8 місць</span>
+          </li>
+          <li>
+            <span class="seat-num">04</span>
+            <div><h3>Столики в центрі зали</h3><p>Один на двох — для швидкого обіду вдень, другий на чотирьох — для компанії, поки поруч готується вечеря.</p></div>
+            <span class="seat-meta">столики 4 і 6 · 2 + 4 місця</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">бронювання</span>
+          <h2>Залиште тікет на стіл</h2>
+        </div>
+        <p>Оберіть день, час і кількість гостей — тікет праворуч оновиться одразу. Ми підтвердимо бронь дзвінком протягом 15 хвилин.</p>
+      </div>
+      <div class="booking-grid">
+        <form class="book-form" id="bookForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="bDate">День</label>
+              <select id="bDate" name="date"></select>
+            </div>
+            <div class="field">
+              <label for="bTime">Час</label>
+              <select id="bTime" name="time">
+                <option>17:00</option>
+                <option>17:30</option>
+                <option selected>18:30</option>
+                <option>19:00</option>
+                <option>19:30</option>
+                <option>20:00</option>
+                <option>20:30</option>
+                <option>21:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="bGuests">Гостей</label>
+              <select id="bGuests" name="guests">
+                <option>1</option>
+                <option selected>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>8 · спільний стіл</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bName">Ім'я</label>
+              <input id="bName" name="name" type="text" autocomplete="name" placeholder="Олена" maxlength="40">
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" id="bookSubmit">Забронювати стіл</button>
+          <p class="book-status" id="bookStatus" role="status" aria-live="polite"></p>
+          <p class="book-note">Демо-форма: дані не надсилаються і не зберігаються.</p>
+        </form>
+
+        <div class="ticket-preview" id="bookTicket" aria-label="Тікет бронювання">
+          <div class="tp-top"><span>пас · бронювання</span><span>№ 047</span></div>
+          <h3>Тікет на стіл</h3>
+          <ul class="tp-lines">
+            <li><span>день</span><span id="tDate">—</span></li>
+            <li><span>час</span><span id="tTime">18:30</span></li>
+            <li><span>гостей</span><span id="tGuests">2</span></li>
+            <li><span>ім'я</span><span id="tName">—</span></li>
+          </ul>
+          <div class="tp-bottom">
+            <span class="tp-stamp" id="tStamp">чекає підтвердження</span>
+            <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">піч · Поділ</span>
+          </div>
+          <p class="tp-foot">Стіл тримаємо 15 хвилин після початку броні.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="brand-name">піч</span>
+        <p>Бістро з відкритою кухнею: щоденне меню з ринку, шість столиків і пас, за яким видно, як народжується страва.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Години</h4>
+        <p>вт–нд · 12:00–23:00<br>пн — вихідний<br>останнє замовлення о 22:30</p>
+      </div>
+      <div class="foot-col">
+        <h4>Адреса</h4>
+        <p>Київ, Поділ<br>вул. Прикладна, 12<br><a href="mailto:hello@pich.example">hello@pich.example</a></p>
+      </div>
+    </div>
+    <div class="foot-demo">
+      <span>Демо-сайт для портфоліо: заклад, адреса, ціни та персонал вигадані</span>
+      <span>піч · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn');
+  var nav=document.getElementById('nav');
+  if(btn&&nav){
+    btn.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+    nav.addEventListener('click',function(e){
+      if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chit'),function(chit){
+    chit.addEventListener('click',function(){
+      var on=chit.getAttribute('aria-pressed')==='true';
+      chit.setAttribute('aria-pressed',on?'false':'true');
+    });
+  });
+
+  var dateSel=document.getElementById('bDate');
+  var timeSel=document.getElementById('bTime');
+  var guestsSel=document.getElementById('bGuests');
+  var nameInp=document.getElementById('bName');
+  var ticket=document.getElementById('bookTicket');
+  var stamp=document.getElementById('tStamp');
+  var statusEl=document.getElementById('bookStatus');
+  var form=document.getElementById('bookForm');
+  var fmt=new Intl.DateTimeFormat('uk-UA',{weekday:'long',day:'numeric',month:'long'});
+  var days=[];
+  for(var i=0;i<8;i++){
+    var d=new Date();
+    d.setHours(12,0,0,0);
+    d.setDate(d.getDate()+i);
+    var label=(i===0?'сьогодні, ':i===1?'завтра, ':'')+fmt.format(d);
+    days.push(label);
+    var o=document.createElement('option');
+    o.value=label;o.textContent=label;
+    dateSel.appendChild(o);
+  }
+  function render(){
+    document.getElementById('tDate').textContent=dateSel.value;
+    document.getElementById('tTime').textContent=timeSel.value;
+    document.getElementById('tGuests').textContent=guestsSel.value.replace(' · спільний стіл','');
+    document.getElementById('tName').textContent=nameInp.value.trim()||'—';
+  }
+  function resetStamp(){
+    ticket.classList.remove('stamped');
+    stamp.textContent='чекає підтвердження';
+    statusEl.textContent='';
+  }
+  [dateSel,timeSel,guestsSel].forEach(function(el){el.addEventListener('change',function(){render();resetStamp();});});
+  nameInp.addEventListener('input',function(){render();resetStamp();});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    render();
+    ticket.classList.remove('stamped');
+    void ticket.offsetWidth;
+    ticket.classList.add('stamped');
+    stamp.textContent='прийнято';
+    statusEl.textContent='Тікет № 047 готовий: стіл на '+document.getElementById('tGuests').textContent+' · '+timeSel.value+'. Це демо — заявка нікуди не надіслана.';
+  });
+  render();
+})();
+</script>
+</body>
+</html>
