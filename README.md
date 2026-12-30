@@ -34,6 +34,7 @@ cd examples/price-watch && python3 -m unittest -v && python3 watch.py --demo
 ## Контакты
 
 - FunPay: https://funpay.com/users/12035071/
+- Telegram: https://t.me/portelie (@portelie)
 - GitHub: https://github.com/portelie
 
 ## Дизайн
