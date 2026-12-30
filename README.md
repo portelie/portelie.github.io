@@ -1,13 +1,13 @@
 # Портфолио portel
 
-Сайт-портфолио разработчика Telegram-ботов: работы, услуги с ориентирами цен, процесс и контакты. Есть русская и английская версии (переключатель в шапке, английская — `en/index.html`). Живёт на GitHub Pages:
+Сайт-портфолио разработчика Telegram-ботов: работы, услуги с ориентирами цен, процесс и контакты. Есть русская, английская и украинская версии (переключатель RU/EN/UK в шапке: `index.html`, `en/index.html`, `uk/index.html`, плюс hreflang-альтернативы). Живёт на GitHub Pages:
 
 - проект: **https://portelie.github.io/portfolio/** (репозиторий `portelie/portfolio`)
 - основной адрес: **https://portelie.github.io/** (репозиторий `portelie/portelie.github.io`)
 
 ## Что внутри
 
-- `index.html` — весь сайт (HTML + CSS + небольшой JS в одном файле).
+- `index.html`, `en/index.html`, `uk/index.html` — весь сайт на русском, английском и украинском (HTML + CSS + небольшой JS в одном файле каждой версии).
 - `assets/` — скриншоты работ (демо бота-магазина, админ-панели, отчёта парсера, запуска на VPS).
 - `examples/` — три открытых учебных примера с исходниками и тестами:
   - `bot-starter/` — мини-бот на чистом Python (long polling, inline-кнопки, SQLite, демо без токена, 5 тестов);
@@ -44,3 +44,7 @@ cd examples/price-watch && python3 -m unittest -v && python3 watch.py --demo
 ## English
 
 English version of the site: `/en/` (on the project site — https://portelie.github.io/portfolio/en/).
+
+## Українська
+
+Українська версія сайту: `/uk/` (на проектному сайті — https://portelie.github.io/portfolio/uk/).

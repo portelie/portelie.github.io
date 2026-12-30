@@ -7,6 +7,7 @@
 <meta name="description" content="Developer portfolio: custom Telegram bots, auto-delivery shops, parsers and monitoring. Python, SQLite, Telegram Bot API.">
 <link rel="alternate" hreflang="ru" href="../">
 <link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="uk" href="../uk/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -94,6 +95,8 @@ img{display:block;max-width:100%}
   .nav a.nav-link{padding:12px 0;font-size:16px;border-bottom:1px solid var(--line)}
   .nav a.nav-link.lang{border-bottom:1px solid var(--line);border-radius:0;border-left:0;border-right:0;border-top:0;padding:12px 0}
   .nav .btn{margin-top:12px}
+  .langs{padding:12px 0;border-bottom:1px solid var(--line)}
+  .nav .langs a.nav-link{padding:5px 10px;border-bottom:0;font-size:12.5px}
 }
 
 /* Hero */
@@ -255,6 +258,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+.langs{display:inline-flex;align-items:center;gap:6px}
+.nav a.nav-link.lang.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -274,7 +279,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
       <a class="nav-link" href="#services">Services</a>
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#process">Process</a>
-      <a class="nav-link lang" href="../" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <span class="langs">
+        <a class="nav-link lang" href="../" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+        <a class="nav-link lang active" href="./" hreflang="en" lang="en" aria-label="English version" aria-current="page">EN</a>
+        <a class="nav-link lang" href="../uk/" hreflang="uk" lang="uk" aria-label="Українська версія">UK</a>
+      </span>
       <a class="btn btn-primary btn-sm" href="https://funpay.com/users/12035071/" target="_blank" rel="noopener">Message on FunPay</a>
     </nav>
   </div>
