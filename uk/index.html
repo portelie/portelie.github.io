@@ -260,6 +260,38 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
 }
 .langs{display:inline-flex;align-items:center;gap:6px}
 .nav a.nav-link.lang.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Site demos */
+.demo-grid{display:grid;gap:24px}
+@media (min-width:900px){.demo-grid{grid-template-columns:1fr 1fr}}
+.demo-card{background:var(--paper-raised);border:1px solid var(--line-strong);border-radius:var(--radius-l);overflow:hidden;display:flex;flex-direction:column;transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
+.demo-card:hover{border-color:var(--ink-2);box-shadow:0 18px 40px -30px rgba(28,27,24,.45)}
+.demo-featured{grid-column:1/-1}
+@media (min-width:900px){.demo-featured{flex-direction:row;align-items:stretch}}
+.demo-shot{position:relative;display:block;background:var(--ink);overflow:hidden;flex:none}
+@media (min-width:900px){.demo-featured .demo-shot{flex:0 0 58%;min-height:360px}}
+.demo-shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;transition:transform .4s var(--ease)}
+@media (min-width:900px){.demo-featured .demo-shot img{height:100%;aspect-ratio:auto}}
+.demo-card:hover .demo-shot img{transform:scale(1.015)}
+.demo-open{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;background:var(--paper-raised);color:var(--ink);font:500 13px/1 var(--font);border:1px solid var(--line-strong);opacity:0;transform:translateY(6px);transition:opacity .18s var(--ease),transform .18s var(--ease)}
+.demo-card:hover .demo-open,.demo-shot:focus-visible .demo-open{opacity:1;transform:none}
+@media (hover:none){.demo-open{opacity:1;transform:none}}
+.demo-body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+@media (min-width:900px){.demo-featured .demo-body{padding:32px;justify-content:center}}
+.demo-meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0}
+.demo-body h3{margin:0;font-size:22px;font-weight:500;letter-spacing:-.015em;line-height:1.2}
+@media (min-width:900px){.demo-featured .demo-body h3{font-size:28px}}
+.demo-body p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+.demo-body .tags{margin:2px 0 0}
+.demo-links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:auto;padding-top:8px;font-size:14px}
+.demo-link{text-decoration:none;color:var(--blueprint);border-bottom:1px solid rgba(29,79,145,.35);padding-bottom:1px}
+.demo-link:hover{border-color:var(--blueprint)}
+.demo-link.primary{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:8px;background:var(--blueprint);color:#fff;border:0;font-weight:500;transition:background-color .16s var(--ease)}
+.demo-link.primary:hover{background:var(--blueprint-ink)}
+.code-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin:40px 0 0;padding-top:28px;border-top:1px solid var(--line-strong)}
+.code-head h3{margin:0;font-size:19px;font-weight:500;letter-spacing:-.01em}
+.code-head span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media (max-width:520px){.demo-body{padding:20px}.demo-open{left:12px;bottom:12px}}
 </style>
 </head>
 <body>
@@ -279,6 +311,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
       <a class="nav-link" href="#services">Послуги</a>
       <a class="nav-link" href="#about">Про мене</a>
       <a class="nav-link" href="#process">Процес</a>
+      <a class="nav-link" href="contacts/">Контакти</a>
       <span class="langs">
         <a class="nav-link lang" href="../" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
         <a class="nav-link lang" href="../en/" hreflang="en" lang="en" aria-label="English version">EN</a>
@@ -544,8 +577,62 @@ funpay-raise.timer 00/4:10:00
   <section id="examples">
     <div class="wrap">
       <div class="section-head">
-        <h2>Відкриті приклади</h2>
-        <p>Невеликі проєкти з вихідниками на GitHub — за ними видно, як я пишу код.</p>
+        <h2>Приклади сайтів</h2>
+        <p>Три демо-сайти, які можна відкрити просто зараз, і три невеликі проєкти з вихідниками на GitHub.</p>
+      </div>
+      <div class="demo-grid">
+        <article class="demo-card demo-featured">
+          <a class="demo-shot" href="../examples/koji/" target="_blank" rel="noopener" aria-label="Відкрити сайт: KŌJI — вугільна кухня та саке-бар">
+            <img src="../assets/demo-koji.jpg" width="1280" height="800" loading="lazy" alt="Головна сторінка сайту KŌJI: великий заголовок і вугільний гриль зі шампурами">
+            <span class="demo-open">Відкрити сайт →</span>
+          </a>
+          <div class="demo-body">
+            <p class="demo-meta">01 · сайт ресторану · EN · 5 сторінок</p>
+            <h3>KŌJI — вугільна кухня та саке-бар</h3>
+            <p>Повноцінний клієнтський сайт: головна, меню з фільтрами й друком, саке-карта з інтерактивним підбором, історія, візит із картою та FAQ. Без онлайн-замовлення й бронювання.</p>
+            <ul class="tags"><li>5 сторінок</li><li>меню й фільтри</li><li>підбір саке</li><li>SEO і sitemap</li></ul>
+            <div class="demo-links">
+              <a class="demo-link primary" href="../examples/koji/" target="_blank" rel="noopener">Відкрити сайт</a>
+              <a class="demo-link" href="https://github.com/portelie/portelie.github.io/tree/main/examples/koji" target="_blank" rel="noopener">Вихідники на GitHub</a>
+            </div>
+          </div>
+        </article>
+        <article class="demo-card">
+          <a class="demo-shot" href="../examples/restaurant/" target="_blank" rel="noopener" aria-label="Відкрити сайт: піч — бістро з відкритою кухнею">
+            <img src="../assets/demo-restaurant.jpg" width="1280" height="800" loading="lazy" alt="Головна сторінка сайту бістро «піч»: кухонні тікети на сталевій рейці">
+            <span class="demo-open">Відкрити сайт →</span>
+          </a>
+          <div class="demo-body">
+            <p class="demo-meta">02 · сайт бістро · UA · 1 сторінка</p>
+            <h3>піч — бістро з відкритою кухнею</h3>
+            <p>Меню на кухонних тікетах, які перевертаються, план зали та бронювання з живим тікетом.</p>
+            <ul class="tags"><li>меню-тікети</li><li>план зали</li><li>живий тікет</li></ul>
+            <div class="demo-links">
+              <a class="demo-link primary" href="../examples/restaurant/" target="_blank" rel="noopener">Відкрити сайт</a>
+              <a class="demo-link" href="https://github.com/portelie/portelie.github.io/tree/main/examples/restaurant" target="_blank" rel="noopener">Вихідники на GitHub</a>
+            </div>
+          </div>
+        </article>
+        <article class="demo-card">
+          <a class="demo-shot" href="../examples/minecraft/" target="_blank" rel="noopener" aria-label="Відкрити сайт: Oakhaven — Minecraft-сервер">
+            <img src="../assets/demo-minecraft.jpg" width="1280" height="800" loading="lazy" alt="Головна сторінка сайту Minecraft-сервера Oakhaven у стилі титульного екрана гри">
+            <span class="demo-open">Відкрити сайт →</span>
+          </a>
+          <div class="demo-body">
+            <p class="demo-meta">03 · сайт ігрового сервера · EN · 1 сторінка</p>
+            <h3>Oakhaven — Minecraft-сервер</h3>
+            <p>Лендинг у стилі титульного екрана: копіювання IP, чек-лист першого вечора, режими, правила й команди, розклад подій, FAQ.</p>
+            <ul class="tags"><li>копіювання IP</li><li>чек-лист</li><li>команди й FAQ</li></ul>
+            <div class="demo-links">
+              <a class="demo-link primary" href="../examples/minecraft/" target="_blank" rel="noopener">Відкрити сайт</a>
+              <a class="demo-link" href="https://github.com/portelie/portelie.github.io/tree/main/examples/minecraft" target="_blank" rel="noopener">Вихідники на GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="code-head">
+        <h3>Код і тести</h3>
+        <span>вихідники на GitHub</span>
       </div>
       <div class="example-list">
         <article class="example-row">
@@ -577,39 +664,6 @@ funpay-raise.timer 00/4:10:00
           <div class="example-links">
             <a href="../examples/mini-app/" target="_blank" rel="noopener">Відкрити демо</a>
             <a href="https://github.com/portelie/portelie.github.io/tree/main/examples/mini-app" target="_blank" rel="noopener">Вихідники на GitHub</a>
-          </div>
-        </article>
-        <article class="example-row">
-          <div class="example-head">
-            <h3>Сайт ресторану з відкритою кухнею</h3>
-            <span class="example-meta">одна HTML-сторінка · меню-тікети</span>
-          </div>
-          <p>Лендинг для невеликого бістро: меню на кухонних тікетах, які перевертаються, план зали та бронювання з живим тікетом.</p>
-          <div class="example-links">
-            <a href="../examples/restaurant/" target="_blank" rel="noopener">Відкрити демо</a>
-            <a href="https://github.com/portelie/portelie.github.io/tree/main/examples/restaurant" target="_blank" rel="noopener">Вихідники на GitHub</a>
-          </div>
-        </article>
-        <article class="example-row">
-          <div class="example-head">
-            <h3>KŌJI — сайт ресторану з вугільним грилем (EN)</h3>
-            <span class="example-meta">5 сторінок · меню, саке, історія, візит</span>
-          </div>
-          <p>Повноцінний клієнтський сайт: головна, меню з фільтрами та друком, саке-карта з підбором, історія, візит із картою та FAQ, 404. Без онлайн-замовлення й бронювання.</p>
-          <div class="example-links">
-            <a href="../examples/koji/" target="_blank" rel="noopener">Відкрити демо</a>
-            <a href="https://github.com/portelie/portelie.github.io/tree/main/examples/koji" target="_blank" rel="noopener">Вихідники на GitHub</a>
-          </div>
-        </article>
-        <article class="example-row">
-          <div class="example-head">
-            <h3>Сайт Minecraft-сервера</h3>
-            <span class="example-meta">одна HTML-сторінка · екран-титул</span>
-          </div>
-          <p>Лендинг для ігрового сервера у стилі титульного екрана: копіювання IP, чек-лист першого вечора, режими, правила й команди, розклад подій, FAQ.</p>
-          <div class="example-links">
-            <a href="../examples/minecraft/" target="_blank" rel="noopener">Відкрити демо</a>
-            <a href="https://github.com/portelie/portelie.github.io/tree/main/examples/minecraft" target="_blank" rel="noopener">Вихідники на GitHub</a>
           </div>
         </article>
       </div>

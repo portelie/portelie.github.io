@@ -7,7 +7,9 @@
 
 ## Что внутри
 
-- `index.html`, `en/index.html`, `uk/index.html` — весь сайт на русском, английском и украинском (HTML + CSS + небольшой JS в одном файле каждой версии).
+- `index.html`, `en/index.html`, `uk/index.html` — главная на русском, английском и украинском (HTML + CSS + небольшой JS в одном файле каждой версии).
+- `contacts/index.html`, `en/contacts/index.html`, `uk/contacts/index.html` — отдельная страница контактов: визитка, три канала связи с копированием, шаблон первого сообщения (общие `assets/contacts.css` и `assets/contacts.js`).
+- `assets/demo-*.jpg` — скриншоты демо-сайтов для карточек в разделе «Примеры сайтов».
 - `assets/` — скриншоты работ (демо бота-магазина, админ-панели, отчёта парсера, запуска на VPS).
 - `examples/` — открытые примеры и учебные проекты с исходниками:
   - `bot-starter/` — мини-бот на чистом Python (long polling, inline-кнопки, SQLite, демо без токена, 5 тестов);
@@ -33,6 +35,12 @@ python3 -m http.server 8099 --bind 127.0.0.1
 cd examples/bot-starter && python3 -m unittest -v && python3 bot.py --demo
 cd examples/price-watch && python3 -m unittest -v && python3 watch.py --demo
 ```
+
+## Страницы
+
+- Главная: `/` (RU), `/en/`, `/uk/`
+- Контакты: `/contacts/` (RU), `/en/contacts/`, `/uk/contacts/`
+- Примеры: `/examples/restaurant/`, `/examples/koji/`, `/examples/minecraft/`, `/examples/mini-app/`
 
 ## Контакты
 
