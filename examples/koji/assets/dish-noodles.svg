@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="A bowl of tan-tan noodles with sesame broth and chili oil">
+  <circle cx="158" cy="116" r="96" fill="#241f1b"/>
+  <circle cx="158" cy="116" r="96" fill="none" stroke="#4a4037" stroke-width="3"/>
+  <circle cx="158" cy="116" r="80" fill="#b9783a"/>
+  <circle cx="158" cy="116" r="80" fill="none" stroke="#8a5626" stroke-width="2"/>
+  <path d="M112 138c22 26 66 30 92 6" stroke="#d99a52" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/>
+  <path d="M104 104c14-22 44-32 72-26" stroke="#d99a52" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/>
+  <!-- noodles -->
+  <g fill="none" stroke="#f2d9a0" stroke-width="5" stroke-linecap="round">
+    <path d="M108 112c16-24 54-30 76-12 14 12 6 32-14 34-18 2-30-12-22-24"/>
+    <path d="M116 132c20 18 56 18 76-2 12-12 8-30-8-38"/>
+    <path d="M132 146c16 8 38 8 52-4"/>
+    <path d="M124 96c16-14 42-18 62-8"/>
+  </g>
+  <!-- chili oil -->
+  <path d="M136 98c8-6 20-6 26 2 4 8-4 16-14 16-12 0-20-10-12-18Z" fill="#e0502e" opacity=".9"/>
+  <circle cx="176" cy="132" r="5" fill="#e0502e" opacity=".85"/>
+  <circle cx="146" cy="128" r="3" fill="#e0502e" opacity=".85"/>
+  <!-- pork and scallion -->
+  <g fill="#7a3b2a">
+    <circle cx="184" cy="104" r="5"/><circle cx="194" cy="112" r="4"/><circle cx="172" cy="98" r="4"/><circle cx="188" cy="122" r="3.5"/>
+  </g>
+  <g fill="#a9c17c">
+    <circle cx="128" cy="140" r="3"/><circle cx="140" cy="148" r="3"/><circle cx="152" cy="142" r="2.5"/><circle cx="118" cy="124" r="2.5"/>
+  </g>
+  <g fill="#6a9a4a">
+    <path d="M196 136c10-10 24-8 30 2-10 8-22 8-30-2Z"/>
+    <path d="M204 146c8-6 18-4 22 4-8 5-16 4-22-4Z"/>
+  </g>
+  <!-- chopsticks -->
+  <line x1="252" y1="24" x2="184" y2="150" stroke="#d8b074" stroke-width="6" stroke-linecap="round"/>
+  <line x1="266" y1="30" x2="198" y2="156" stroke="#c9a26a" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#f2ead9" opacity=".8">
+    <circle cx="150" cy="110" r="1.6"/><circle cx="164" cy="118" r="1.6"/><circle cx="140" cy="118" r="1.6"/><circle cx="176" cy="110" r="1.6"/>
+  </g>
+</svg>

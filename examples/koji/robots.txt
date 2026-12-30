@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portelie.github.io/portfolio/examples/koji/sitemap.xml
