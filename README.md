@@ -1,6 +1,6 @@
 # Портфолио portel
 
-Сайт-портфолио разработчика Telegram-ботов: работы, услуги с ориентирами цен, процесс и контакты. Есть русская, английская и украинская версии (переключатель RU/EN/UK в шапке: `index.html`, `en/index.html`, `uk/index.html`, плюс hreflang-альтернативы). Живёт на GitHub Pages:
+Сайт-портфолио разработчика Telegram-ботов: работы, услуги с ориентирами цен, процесс и контакты. Есть русская, английская и украинская версии (переключатель RU/EN/UA в шапке: `index.html`, `en/index.html`, `uk/index.html`, плюс hreflang-альтернативы). Живёт на GitHub Pages:
 
 - проект: **https://portelie.github.io/portfolio/** (репозиторий `portelie/portfolio`)
 - основной адрес: **https://portelie.github.io/** (репозиторий `portelie/portelie.github.io`)
