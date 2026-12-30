@@ -39,3 +39,7 @@ cd examples/price-watch && python3 -m unittest -v && python3 watch.py --demo
 ## Дизайн
 
 Направление: инженерный чертёж и мастерская — тёплая бумага, тёмные чернила, синь как единственный акцент, чертёжная сетка и штамп-спецификация под окном продукта.
+
+## English
+
+English version of the site: `/en/` (on the project site — https://portelie.github.io/portfolio/en/).
