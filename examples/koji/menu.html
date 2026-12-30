@@ -64,10 +64,12 @@
       <a class="nav-link" href="menu.html" aria-current="page">Menu</a>
       <a class="nav-link" href="drinks.html">Drinks</a>
       <a class="nav-link" href="story.html">Story</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
       <a class="nav-link" href="visit.html">Visit</a>
       <span class="open-chip"><span class="dot" aria-hidden="true"></span><span data-open-status>Open now · until 23:30</span></span>
     </nav>
   </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -89,18 +91,37 @@
 
   <section id="menu">
     <div class="wrap">
-      <div class="filter-bar no-print" data-filter-bar role="group" aria-label="Filter the menu">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-btn" type="button" data-filter="v" aria-pressed="false">Vegetarian</button>
-        <button class="filter-btn" type="button" data-filter="vg" aria-pressed="false">Vegan</button>
-        <button class="filter-btn" type="button" data-filter="gf" aria-pressed="false">Gluten-free</button>
-        <button class="filter-btn" type="button" data-filter="spicy" aria-pressed="false">Spicy</button>
-        <button class="btn btn-ghost btn-sm" type="button" data-print>Print menu</button>
-        <span class="filter-count" data-filter-count>Showing 16 of 16 dishes</span>
+      <div class="filter-shell no-print" data-filter-bar>
+        <div class="filter-bar filter-row" role="group" aria-label="Filter the menu">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="v" aria-pressed="false">Vegetarian</button>
+          <button class="filter-btn" type="button" data-filter="vg" aria-pressed="false">Vegan</button>
+          <button class="filter-btn" type="button" data-filter="gf" aria-pressed="false">Gluten-free</button>
+          <button class="filter-btn" type="button" data-filter="spicy" aria-pressed="false">Spicy</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-print>Print menu</button>
+          <span class="filter-count" data-filter-count aria-live="polite">Showing 16 of 16 dishes</span>
+        </div>
+        <div class="filter-row">
+          <label class="menu-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input type="search" data-menu-search placeholder="Search dishes" aria-label="Search the menu">
+          </label>
+          <button class="btn btn-ghost btn-sm" type="button" data-menu-reset hidden>Clear filters</button>
+          <nav class="menu-jump" aria-label="Menu sections">
+            <a href="#grp-set">Counter set</a>
+            <a href="#grp-charcoal">Charcoal</a>
+            <a href="#grp-raw">Raw &amp; cold</a>
+            <a href="#grp-rice">Rice &amp; noodles</a>
+            <a href="#grp-snacks">Snacks</a>
+            <a href="#grp-sweet">Sweet</a>
+          </nav>
+        </div>
       </div>
 
-      <div class="menu-grid">
-        <div class="menu-group">
+      <p class="menu-empty" data-menu-empty hidden>No dishes match those filters. <button class="btn btn-secondary btn-sm" type="button" data-menu-reset>Clear filters</button></p>
+
+      <div class="menu-grid" data-reveal-group>
+        <div class="menu-group" id="grp-set" data-reveal>
           <h3>Counter set</h3>
           <p class="group-note">Six plates chosen by the kitchen, €55 per person. One set for the whole table — tell us what you don't eat and we cook around it.</p>
           <ul class="menu-list">
@@ -108,7 +129,7 @@
           </ul>
         </div>
 
-        <div class="menu-group">
+        <div class="menu-group" id="grp-charcoal" data-reveal>
           <h3>From the charcoal</h3>
           <ul class="menu-list">
             <li class="menu-item" data-diet=""><div class="mi-top"><span class="mi-name">Negima</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">€9</span></div><p class="mi-desc">Chicken thigh, leek, tare glaze</p></li>
@@ -119,7 +140,7 @@
           </ul>
         </div>
 
-        <div class="menu-group">
+        <div class="menu-group" id="grp-raw" data-reveal>
           <h3>Raw &amp; cold</h3>
           <ul class="menu-list">
             <li class="menu-item" data-diet="spicy"><div class="mi-top"><span class="mi-name">Hamachi crudo</span><span class="mi-tags"><span class="tag spicy">Spicy</span></span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">€14</span></div><p class="mi-desc">Ponzu, green chili, coriander</p></li>
@@ -128,7 +149,7 @@
           </ul>
         </div>
 
-        <div class="menu-group">
+        <div class="menu-group" id="grp-rice" data-reveal>
           <h3>Rice &amp; noodles</h3>
           <ul class="menu-list">
             <li class="menu-item" data-diet="spicy"><div class="mi-top"><span class="mi-name">Tan-tan men</span><span class="mi-tags"><span class="tag spicy">Spicy</span></span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">€15</span></div><p class="mi-desc">Sesame broth, chili oil, pork, bok choy</p></li>
@@ -137,7 +158,7 @@
           </ul>
         </div>
 
-        <div class="menu-group">
+        <div class="menu-group" id="grp-snacks" data-reveal>
           <h3>Snacks &amp; pickles</h3>
           <ul class="menu-list">
             <li class="menu-item" data-diet="v vg gf"><div class="mi-top"><span class="mi-name">Edamame</span><span class="mi-tags"><span class="tag">V</span><span class="tag">VG</span><span class="tag">GF</span></span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">€5</span></div><p class="mi-desc">Sansho salt</p></li>
@@ -145,7 +166,7 @@
           </ul>
         </div>
 
-        <div class="menu-group">
+        <div class="menu-group" id="grp-sweet" data-reveal>
           <h3>Sweet</h3>
           <ul class="menu-list">
             <li class="menu-item" data-diet="v vg gf"><div class="mi-top"><span class="mi-name">Black sesame mochi</span><span class="mi-tags"><span class="tag">V</span><span class="tag">VG</span><span class="tag">GF</span></span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">€7</span></div><p class="mi-desc">Kinako, brown sugar</p></li>
@@ -165,12 +186,12 @@
 
   <section id="notes">
     <div class="wrap two-col">
-      <div class="card">
+      <div class="card" data-reveal>
         <h3>Allergies &amp; allergens</h3>
         <p>We cook in a small kitchen with soy, sesame, wheat, fish, shellfish, egg, dairy and nuts. We cannot promise a dish is free from traces, but we will tell you honestly what we can and cannot cook around.</p>
         <p>Tell us before you sit down, or email <a class="link" href="mailto:counter@koji.example">counter@koji.example</a> a day ahead and the kitchen will plan for it.</p>
       </div>
-      <div class="card">
+      <div class="card" data-reveal>
         <h3>How the menu works</h3>
         <ul class="note-list">
           <li>Rewritten every Monday — dishes come and go with the market</li>
@@ -204,6 +225,7 @@
         <a href="menu.html">Menu</a>
         <a href="drinks.html">Drinks</a>
         <a href="story.html">Story</a>
+        <a href="gallery.html">Gallery</a>
         <a href="visit.html">Visit</a>
       </nav>
     </div>

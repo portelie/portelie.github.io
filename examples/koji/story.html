@@ -32,10 +32,12 @@
       <a class="nav-link" href="menu.html">Menu</a>
       <a class="nav-link" href="drinks.html">Drinks</a>
       <a class="nav-link" href="story.html" aria-current="page">Story</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
       <a class="nav-link" href="visit.html">Visit</a>
       <span class="open-chip"><span class="dot" aria-hidden="true"></span><span data-open-status>Open now · until 23:30</span></span>
     </nav>
   </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -48,6 +50,7 @@
       </div>
       <dl class="page-meta">
         <div><dt>Opened</dt><dd><strong>March 2026</strong></dd></div>
+        <div><dt>Tare jar</dt><dd><strong><span data-jar-days>291</span> days old</strong></dd></div>
         <div><dt>Seats</dt><dd><strong>20 · 12 at the counter</strong></dd></div>
         <div><dt>People on the floor</dt><dd><strong>3</strong></dd></div>
         <div><dt>Grill</dt><dd><strong>1 · binchōtan</strong></dd></div>
@@ -57,42 +60,47 @@
 
   <section id="start">
     <div class="wrap split">
-      <figure class="figure">
-        <img src="assets/photos/facade.jpg" width="864" height="1152" loading="lazy" alt="The KŌJI facade at night: a brick canal house, a warm window and a vermilion noren curtain with a bicycle outside">
+      <figure class="figure" data-reveal>
+        <img src="assets/photos/facade.jpg" width="864" height="1152" loading="lazy" data-parallax alt="The KŌJI facade at night: a brick canal house, a warm window and a vermilion noren curtain with a bicycle outside">
       </figure>
-      <div>
+      <div data-reveal>
         <span class="section-kicker">how it started</span>
         <h2>One grill, twenty seats, no kitchen door</h2>
         <p>Ren Ito cooked in other people's kitchens for eleven years and kept asking for the same thing: a room small enough that the fire is the whole show. Havenstraat 14 came with a narrow canal house, a low ceiling and room for twenty chairs.</p>
-        <p>The first jar of tare was mixed before the paint was dry. It has been topped up every night since — the depth you taste on the negima comes from that one jar, not from a bottle on the shelf.</p>
+        <p>The first jar of tare was mixed before the paint was dry. It has been topped up every night since — <strong><span data-jar-days>291</span> days</strong> and counting. The depth you taste on the negima comes from that one jar, not from a bottle on the shelf.</p>
         <p>There is no pass and no kitchen door. Plates go from the grill straight to the counter, and the person who cooked your skewer is close enough to answer a question about it.</p>
+        <div class="stat-row">
+          <div class="stat"><strong data-count="11">11</strong><span>years on the grill</span></div>
+          <div class="stat"><strong data-count="20">20</strong><span>seats in the room</span></div>
+          <div class="stat"><strong data-count="3">3</strong><span>people on the floor</span></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="people">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="section-kicker">behind the counter</span>
           <h2>Three people, one room</h2>
         </div>
         <p>Everyone on the floor also works the fire. If the room is full, the person who seats you is the same one who cooked your skewer.</p>
       </div>
-      <div class="three-col">
-        <article class="team-card">
+      <div class="three-col" data-reveal-group>
+        <article class="team-card" data-reveal>
           <div class="team-mark" aria-hidden="true">RI</div>
           <h3>Ren Ito</h3>
           <p class="team-role">chef &amp; owner</p>
           <p>Spent eleven years on grill stations before opening KŌJI. Keeps the tare jar, salts the meat thirty minutes ahead and does not believe in a second fire.</p>
         </article>
-        <article class="team-card">
+        <article class="team-card" data-reveal>
           <div class="team-mark" aria-hidden="true">MV</div>
           <h3>Mara Vos</h3>
           <p class="team-role">counter &amp; sake</p>
           <p>Runs the sake list and the room. If you ask for a taste before you decide, she has already poured it. Writes the weekly menu with Ren on Monday mornings.</p>
         </article>
-        <article class="team-card">
+        <article class="team-card" data-reveal>
           <div class="team-mark" aria-hidden="true">DK</div>
           <h3>Daan Kuiper</h3>
           <p class="team-role">grill</p>
@@ -104,33 +112,34 @@
 
   <section id="day">
     <div class="wrap split">
-      <div>
+      <div data-reveal>
         <span class="section-kicker">a day at KŌJI</span>
         <h2>The fire decides the timetable</h2>
         <p>Nothing is cooked until the charcoal is white. The rest of the day is preparation, and preparation is where the time goes.</p>
         <p>The menu is written on Monday morning, after the market. By Tuesday evening the first plates are on the counter; by Sunday night the list is almost gone.</p>
+        <p class="timeline-now" data-timeline-now>Right now at Kōji: the room rests</p>
       </div>
-      <ol class="timeline">
-        <li><time>09:30</time><div><h3>Market</h3><p>Vegetables, fish and herbs first. Whatever is best that morning goes into the Monday menu.</p></div></li>
-        <li><time>12:00</time><div><h3>Prep</h3><p>Tare topped up, skewers cut, rice washed. The room is silent and the grill is still cold.</p></div></li>
-        <li><time>16:30</time><div><h3>Fire lit</h3><p>Binchōtan goes into the grill. It takes about forty minutes to turn white and steady.</p></div></li>
-        <li><time>18:00</time><div><h3>Doors open</h3><p>Counter seats go to whoever walks in first. The four skewers start moving on the grill.</p></div></li>
-        <li><time>23:00</time><div><h3>Kitchen closes</h3><p>Last plates leave the grill. The room stays open for one more sake until 23:30.</p></div></li>
-        <li><time>00:30</time><div><h3>Last ember</h3><p>The fire dies on its own. The tare jar is topped up and put back on the shelf.</p></div></li>
+      <ol class="timeline" data-timeline data-reveal-group>
+        <li data-start="570" data-reveal><time>09:30</time><div><h3>Market</h3><p>Vegetables, fish and herbs first. Whatever is best that morning goes into the Monday menu.</p></div></li>
+        <li data-start="720" data-reveal><time>12:00</time><div><h3>Prep</h3><p>Tare topped up, skewers cut, rice washed. The room is silent and the grill is still cold.</p></div></li>
+        <li data-start="990" data-reveal><time>16:30</time><div><h3>Fire lit</h3><p>Binchōtan goes into the grill. It takes about forty minutes to turn white and steady.</p></div></li>
+        <li data-start="1080" data-reveal><time>18:00</time><div><h3>Doors open</h3><p>Counter seats go to whoever walks in first. The four skewers start moving on the grill.</p></div></li>
+        <li data-start="1380" data-reveal><time>23:00</time><div><h3>Kitchen closes</h3><p>Last plates leave the grill. The room stays open for one more sake until 23:30.</p></div></li>
+        <li data-start="1470" data-reveal><time>00:30</time><div><h3>Last ember</h3><p>The fire dies on its own. The tare jar is topped up and put back on the shelf.</p></div></li>
       </ol>
     </div>
   </section>
 
   <section id="rules">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="section-kicker">what we don't do</span>
           <h2>Things you will not find here</h2>
         </div>
         <p>A short list, kept on purpose. It keeps the room what it is.</p>
       </div>
-      <div class="card">
+      <div class="card" data-reveal>
         <ul class="note-list">
           <li>No delivery, no takeaway and no online ordering — the fire is here, come sit by it</li>
           <li>No reservations for the counter; tables of four or more can be booked by email</li>
@@ -146,7 +155,7 @@
   <div class="wrap">
     <nav class="pager" aria-label="Pages">
       <a href="drinks.html"><span>Previous</span><strong>Drinks &amp; sake</strong></a>
-      <a class="next" href="visit.html"><span>Next</span><strong>Visit</strong></a>
+      <a class="next" href="gallery.html"><span>Next</span><strong>Gallery</strong></a>
     </nav>
   </div>
 </main>
@@ -165,6 +174,7 @@
         <a href="menu.html">Menu</a>
         <a href="drinks.html">Drinks</a>
         <a href="story.html">Story</a>
+        <a href="gallery.html">Gallery</a>
         <a href="visit.html">Visit</a>
       </nav>
     </div>

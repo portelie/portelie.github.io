@@ -59,10 +59,12 @@
       <a class="nav-link" href="menu.html">Menu</a>
       <a class="nav-link" href="drinks.html">Drinks</a>
       <a class="nav-link" href="story.html">Story</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
       <a class="nav-link" href="visit.html">Visit</a>
       <span class="open-chip"><span class="dot" aria-hidden="true"></span><span data-open-status>Open now · until 23:30</span></span>
     </nav>
   </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -84,44 +86,45 @@
           <li>menu changes weekly</li>
           <li>no delivery, no takeaway</li>
         </ul>
-        <span class="stage-note"><strong>on the grill tonight</strong> · negima · shiitake · wagyu · peppers</span>
+        <span class="stage-note"><strong>on the grill tonight</strong> · negima · shiitake · wagyu · peppers <span class="stage-clock">· Amsterdam <span data-open-clock>--:--</span></span></span>
       </div>
       <div class="stage-band">
         <img class="grill-big" src="assets/photos/grill.jpg" width="1200" height="800" alt="Skewers and small plates on the wooden counter with the charcoal grill burning behind">
+        <canvas class="embers" aria-hidden="true"></canvas>
       </div>
     </div>
   </section>
 
   <section id="room">
     <div class="wrap split">
-      <div>
+      <div data-reveal>
         <span class="section-kicker">the room</span>
         <h2>Twenty seats around one grill</h2>
         <p>Twelve seats face the fire at the counter. Two low tables sit by the window for people who would rather watch the room than the coals. Everything is cooked within arm's reach of where you sit.</p>
         <p>There is no kitchen door and no pass — the plates go from the grill to your hands. The room is small on purpose: it keeps the fire honest and the pace at whatever the coals allow.</p>
         <div class="stat-row">
-          <div class="stat"><strong>20</strong><span>seats in the room</span></div>
-          <div class="stat"><strong>12</strong><span>at the counter</span></div>
-          <div class="stat"><strong>4</strong><span>skewers on the fire</span></div>
+          <div class="stat"><strong data-count="20">20</strong><span>seats in the room</span></div>
+          <div class="stat"><strong data-count="12">12</strong><span>at the counter</span></div>
+          <div class="stat"><strong data-count="4">4</strong><span>skewers on the fire</span></div>
         </div>
       </div>
-      <figure class="figure">
-        <img src="assets/photos/counter.jpg" width="1200" height="800" loading="lazy" alt="The wooden counter at KŌJI with stools, pendant lamps and bottles on the back shelf">
+      <figure class="figure" data-reveal>
+        <img src="assets/photos/counter.jpg" width="1200" height="800" loading="lazy" data-parallax alt="The wooden counter at KŌJI with stools, pendant lamps and bottles on the back shelf">
       </figure>
     </div>
   </section>
 
   <section id="fire">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="section-kicker">on the fire tonight</span>
           <h2>Three plates to start with</h2>
         </div>
         <p>The menu is rewritten every Monday with what the market has. These three stay on it all year, with small changes as the seasons move.</p>
       </div>
-      <div class="dish-grid">
-        <article class="dish-card">
+      <div class="dish-grid" data-reveal-group>
+        <article class="dish-card" data-reveal>
           <img src="assets/photos/dish-skewers.jpg" width="864" height="1152" loading="lazy" alt="Two negima skewers of chicken and leek glazed with tare, sesame and shiso on a cream ceramic plate">
           <div class="dish-body">
             <h3>Negima</h3>
@@ -129,7 +132,7 @@
             <div class="dish-foot"><span>from the charcoal</span><strong>€9</strong></div>
           </div>
         </article>
-        <article class="dish-card">
+        <article class="dish-card" data-reveal>
           <img src="assets/photos/dish-noodles.jpg" width="864" height="1152" loading="lazy" alt="A dark bowl of tan-tan noodles with sesame broth, chili oil, minced pork and bok choy">
           <div class="dish-body">
             <h3>Tan-tan men</h3>
@@ -137,7 +140,7 @@
             <div class="dish-foot"><span>rice &amp; noodles</span><strong>€15</strong></div>
           </div>
         </article>
-        <article class="dish-card">
+        <article class="dish-card" data-reveal>
           <img src="assets/photos/dish-sake.jpg" width="864" height="1152" loading="lazy" alt="A stoneware sake carafe and ochoko cup beside two black sesame mochi dusted with kinako">
           <div class="dish-body">
             <h3>Black sesame mochi</h3>
@@ -150,9 +153,86 @@
     </div>
   </section>
 
+  <section id="charcoal">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="section-kicker">the fire</span>
+          <h2>How binchōtan gets ready</h2>
+        </div>
+        <p>One grill, one kind of charcoal, lit at half past four every afternoon. Pick a stage to see what the fire is doing before the doors open.</p>
+      </div>
+      <div class="charcoal-grid" data-charcoal data-reveal>
+        <div class="charcoal-steps" role="group" aria-label="Choose a stage of the charcoal fire">
+          <button class="charcoal-btn" type="button" data-stage="0" aria-pressed="false">
+            <span class="charcoal-num">01</span>
+            <span class="charcoal-name">Black charcoal</span>
+            <span class="charcoal-deg">300 °C</span>
+          </button>
+          <button class="charcoal-btn" type="button" data-stage="1" aria-pressed="false">
+            <span class="charcoal-num">02</span>
+            <span class="charcoal-name">Glowing red</span>
+            <span class="charcoal-deg">600 °C</span>
+          </button>
+          <button class="charcoal-btn" type="button" data-stage="2" aria-pressed="true">
+            <span class="charcoal-num">03</span>
+            <span class="charcoal-name">White ash</span>
+            <span class="charcoal-deg">900 °C</span>
+          </button>
+        </div>
+        <div class="charcoal-stage" data-stage="2">
+          <div class="charcoal-visual">
+            <svg viewBox="0 0 480 270" aria-hidden="true">
+              <defs>
+                <radialGradient id="coalGlow" cx="50%" cy="62%" r="52%">
+                  <stop offset="0%" stop-color="#e0502e" stop-opacity=".55"/>
+                  <stop offset="55%" stop-color="#e0502e" stop-opacity=".16"/>
+                  <stop offset="100%" stop-color="#e0502e" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g class="coal-glow"><ellipse cx="240" cy="176" rx="212" ry="108" fill="url(#coalGlow)"/></g>
+              <g fill="none" stroke="#2a241e" stroke-width="3" stroke-linecap="round">
+                <path d="M52 148h376"/>
+                <path d="M68 160h344"/>
+              </g>
+              <g class="coal">
+                <path d="M104 198l28-24 46 4 14 28-30 20-44-8z"/>
+                <path d="M174 178l34-20 52 8 8 32-38 16-46-12z"/>
+                <path d="M254 192l30-22 48 6 10 30-36 18-44-10z"/>
+                <path d="M328 180l32-18 44 10 6 28-34 16-42-10z"/>
+                <path d="M204 216l40-14 54 8 4 22-42 14-50-10z"/>
+              </g>
+              <g class="coal-ash" fill="#d3c8b4">
+                <path d="M124 198l20-16 30 3 8 16-22 12-30-5z"/>
+                <path d="M196 180l26-14 34 6 4 20-26 11-34-8z"/>
+                <path d="M272 194l22-15 32 5 6 18-24 12-32-7z"/>
+                <path d="M346 182l22-13 28 7 4 17-22 10-30-6z"/>
+                <path d="M226 216l28-9 34 6 2 13-26 9-34-6z"/>
+              </g>
+              <g class="coal-sparks" fill="#f29a76">
+                <circle cx="150" cy="142" r="2.2"/>
+                <circle cx="214" cy="124" r="1.8"/>
+                <circle cx="276" cy="136" r="2.4"/>
+                <circle cx="336" cy="120" r="1.7"/>
+                <circle cx="390" cy="148" r="2"/>
+                <circle cx="246" cy="104" r="1.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="charcoal-readout">
+            <span>Fire temperature</span>
+            <strong data-charcoal-temp>900 °C</strong>
+          </div>
+          <p class="charcoal-note" data-charcoal-note>White ash, steady and smokeless. The skewers go on now and stay on until the last ember.</p>
+          <div class="charcoal-meter" aria-hidden="true"><span data-charcoal-fill style="transform:scaleX(1)"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="pairing">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="section-kicker">pairing</span>
           <h2>What to drink with it</h2>
@@ -160,13 +240,15 @@
         <p>Pick a plate and we will tell you which sake to order with it — and at what temperature. The list is short on purpose.</p>
       </div>
       <div class="pairing-grid" data-pairing>
-        <div class="pairing-list" role="group" aria-label="Choose a dish">
+        <div class="pairing-list" role="group" aria-label="Choose a dish" data-reveal>
           <button class="pair-btn" type="button" data-dish="negima" aria-pressed="true"><span class="pb-name">Negima<span class="pb-cut">chicken thigh · leek · tare</span></span><span class="mi-price">€9</span></button>
           <button class="pair-btn" type="button" data-dish="wagyu" aria-pressed="false"><span class="pb-name">Wagyu skirt<span class="pb-cut">charred onion · sansho</span></span><span class="mi-price">€18</span></button>
           <button class="pair-btn" type="button" data-dish="hamachi" aria-pressed="false"><span class="pb-name">Hamachi crudo<span class="pb-cut">ponzu · green chili · coriander</span></span><span class="mi-price">€14</span></button>
+          <button class="pair-btn" type="button" data-dish="shiitake" aria-pressed="false"><span class="pb-name">Shiitake<span class="pb-cut">brown butter · soy · yuzu</span></span><span class="mi-price">€8</span></button>
           <button class="pair-btn" type="button" data-dish="mochi" aria-pressed="false"><span class="pb-name">Black sesame mochi<span class="pb-cut">kinako · brown sugar</span></span><span class="mi-price">€7</span></button>
+          <button class="pair-btn" type="button" data-dish="aubergine" aria-pressed="false"><span class="pb-name">Aubergine<span class="pb-cut">white miso · sesame · garlic</span></span><span class="mi-price">€9</span></button>
         </div>
-        <aside class="pair-card" aria-live="polite">
+        <aside class="pair-card" aria-live="polite" data-reveal>
           <div class="pc-body">
             <p class="pc-kicker">recommended pour · <span data-pc-dish>with Negima</span></p>
             <h3 data-pc-name>Haru · Junmai Ginjo</h3>
@@ -176,6 +258,13 @@
               <div><span>Glass</span><strong data-pc-price>€9</strong></div>
             </div>
             <p class="pc-note" data-pc-note>Clean and rice-forward, with a little pear on the finish. It cuts through the sweet tare without fighting the smoke.</p>
+            <div class="pc-temp" aria-hidden="true">
+              <div class="pc-temp-track">
+                <span class="pc-temp-line"></span>
+                <span class="pc-temp-marker" data-pc-temp></span>
+              </div>
+              <div class="pc-temp-labels"><span>Chilled</span><span>Cellar</span><span>Room</span><span>Warm</span></div>
+            </div>
           </div>
           <div class="pc-foot">
             <span class="seal" aria-hidden="true">火</span>
@@ -188,30 +277,40 @@
 
   <section id="gallery">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="section-kicker">after dark</span>
           <h2>The room, the fire, the window</h2>
         </div>
-        <p>Three things you see from the counter: the stools, the fire and the canal house across the street.</p>
+        <p>Three things you see from the counter: the stools, the fire and the canal house across the street. Open any frame, or step into the full photo journal.</p>
       </div>
-      <div class="gallery">
-        <figure class="gallery-item g-main">
-          <img src="assets/photos/counter.jpg" width="1200" height="800" loading="lazy" alt="The counter with stools and hanging lamps">
+      <div class="gallery" data-reveal-group>
+        <figure class="gallery-item g-main" data-reveal>
+          <button class="gallery-btn" type="button" data-lightbox data-src="assets/photos/counter.jpg" data-title="the counter" data-meta="12 seats · 3 lamps" data-caption="The wooden counter at KŌJI with stools, pendant lamps and bottles on the back shelf. Twelve seats face the fire." aria-label="Enlarge photo: the counter">
+            <img src="assets/photos/counter.jpg" width="1200" height="800" loading="lazy" data-parallax alt="The counter with stools and hanging lamps">
+          </button>
         </figure>
-        <figure class="gallery-item">
-          <img src="assets/photos/facade.jpg" width="864" height="1152" loading="lazy" alt="The brick facade at night with a warm window, a vermilion noren curtain and a bicycle">
+        <figure class="gallery-item" data-reveal>
+          <button class="gallery-btn" type="button" data-lightbox data-src="assets/photos/facade.jpg" data-title="the window" data-meta="Havenstraat 14" data-caption="The brick facade at night with a warm window, a vermilion noren curtain and a bicycle outside." aria-label="Enlarge photo: the window">
+            <img src="assets/photos/facade.jpg" width="864" height="1152" loading="lazy" data-parallax alt="The brick facade at night with a warm window, a vermilion noren curtain and a bicycle">
+          </button>
         </figure>
-        <figure class="gallery-item">
-          <img src="assets/photos/fire.jpg" width="864" height="1152" loading="lazy" alt="Skewers of negima, shiitake, wagyu and peppers grilling over binchōtan charcoal">
+        <figure class="gallery-item" data-reveal>
+          <button class="gallery-btn" type="button" data-lightbox data-src="assets/photos/fire.jpg" data-title="the fire" data-meta="binchōtan · 900 °C" data-caption="Skewers of negima, shiitake, wagyu and peppers grilling over binchōtan charcoal." aria-label="Enlarge photo: the fire">
+            <img src="assets/photos/fire.jpg" width="864" height="1152" loading="lazy" data-parallax alt="Skewers of negima, shiitake, wagyu and peppers grilling over binchōtan charcoal">
+          </button>
         </figure>
+      </div>
+      <div class="gallery-foot">
+        <p class="section-foot" style="margin:0">Seven frames from the room, the fire and the plates.</p>
+        <a class="btn btn-secondary btn-sm" href="gallery.html">Open the photo journal</a>
       </div>
     </div>
   </section>
 
   <section id="story-teaser">
     <div class="wrap">
-      <div class="quote">
+      <div class="quote" data-reveal>
         <blockquote>“We do not do delivery and we do not do takeaway. The fire is here — come sit by it.”</blockquote>
         <cite>Ren Ito · chef &amp; owner<br><a class="link" href="story.html">Read the story</a></cite>
       </div>
@@ -220,7 +319,7 @@
 
   <section id="visit-teaser">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="section-kicker">visit</span>
           <h2>Havenstraat 14, Amsterdam</h2>
@@ -228,7 +327,7 @@
         <p>Walk-ins at the counter, tables of four or more by email. We answer the same day.</p>
       </div>
       <div class="two-col">
-        <div class="card">
+        <div class="card" data-reveal>
           <div class="open-panel"><span class="dot" aria-hidden="true"></span><span data-open-status>Open now · until 23:30</span></div>
           <ul class="hours" data-hours>
             <li data-day="1"><span>Monday</span><strong>closed</strong></li>
@@ -239,8 +338,9 @@
             <li data-day="6"><span>Saturday</span><strong>18:00–00:30</strong></li>
             <li data-day="0"><span>Sunday</span><strong>17:00–22:30</strong></li>
           </ul>
+          <p class="live-detail" data-open-detail>Opens today at 18:00</p>
         </div>
-        <div class="card">
+        <div class="card" data-reveal>
           <h3>Good to know</h3>
           <ul class="note-list">
             <li>No reservations for the counter — walk in and put your name down</li>
@@ -269,6 +369,7 @@
         <a href="menu.html">Menu</a>
         <a href="drinks.html">Drinks</a>
         <a href="story.html">Story</a>
+        <a href="gallery.html">Gallery</a>
         <a href="visit.html">Visit</a>
       </nav>
     </div>

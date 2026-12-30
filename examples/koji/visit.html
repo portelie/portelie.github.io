@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visit — KŌJI, Havenstraat 14, Amsterdam</title>
-<meta name="description" content="Opening hours, address, map, access notes and FAQ for KŌJI, the charcoal kitchen and sake bar at Havenstraat 14 in Amsterdam.">
+<meta name="description" content="Visit KŌJI at Havenstraat 14, Amsterdam: opening hours, live open status, tram and bike directions, house notes and FAQ.">
 <link rel="canonical" href="https://portelie.github.io/portfolio/examples/koji/visit.html">
 <meta property="og:title" content="Visit — KŌJI">
-<meta property="og:description" content="Havenstraat 14, Amsterdam. Walk-ins at the counter from 18:00, tables of four or more by email.">
+<meta property="og:description" content="Havenstraat 14, Amsterdam. Walk-ins at the counter from 18:00, hours, map and FAQ.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portelie.github.io/portfolio/examples/koji/visit.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -15,18 +15,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "Can I book a table?", "acceptedAnswer": { "@type": "Answer", "text": "The counter is walk-in only. Tables for four or more can be requested by email at counter@koji.example, ideally two days ahead." } },
-    { "@type": "Question", "name": "Do you take online orders or do delivery?", "acceptedAnswer": { "@type": "Answer", "text": "No. KŌJI does not do delivery, takeaway or online ordering. Everything is cooked and eaten in the room." } },
-    { "@type": "Question", "name": "Can you cook around allergies?", "acceptedAnswer": { "@type": "Answer", "text": "We cook in a small kitchen with soy, sesame, wheat, fish, shellfish, egg, dairy and nuts. Email a day ahead and we will tell you honestly what we can and cannot cook around." } },
-    { "@type": "Question", "name": "Can I pay by card?", "acceptedAnswer": { "@type": "Answer", "text": "Card only. We do not take cash, and we do not split bills on Fridays and Saturdays." } }
-  ]
-}
-</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,10 +32,12 @@
       <a class="nav-link" href="menu.html">Menu</a>
       <a class="nav-link" href="drinks.html">Drinks</a>
       <a class="nav-link" href="story.html">Story</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
       <a class="nav-link" href="visit.html" aria-current="page">Visit</a>
       <span class="open-chip"><span class="dot" aria-hidden="true"></span><span data-open-status>Open now · until 23:30</span></span>
     </nav>
   </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -67,9 +57,30 @@
     </div>
   </div>
 
+  <section id="now" class="live-strip">
+    <div class="wrap live-grid">
+      <div class="live-cell live-main" data-reveal>
+        <span class="live-label">Tonight at the counter</span>
+        <div class="open-panel"><span class="dot" aria-hidden="true"></span><span data-open-status>Open now · until 23:30</span></div>
+        <div class="live-progress" aria-hidden="true"><span data-open-progress></span></div>
+        <span class="live-detail" data-open-detail>Opens today at 18:00</span>
+      </div>
+      <div class="live-cell" data-reveal>
+        <span class="live-label">Amsterdam time</span>
+        <strong class="live-clock" data-open-clock-sec>--:--:--</strong>
+        <span class="live-detail" data-today-hours>Today · 18:00–23:30</span>
+      </div>
+      <div class="live-cell" data-reveal>
+        <span class="live-label">Kitchen closes</span>
+        <strong class="live-value">23:00</strong>
+        <span class="live-detail">00:00 on Friday and Saturday</span>
+      </div>
+    </div>
+  </section>
+
   <section id="hours">
     <div class="wrap two-col">
-      <div class="card">
+      <div class="card" data-reveal>
         <div class="open-panel"><span class="dot" aria-hidden="true"></span><span data-open-status>Open now · until 23:30</span></div>
         <h3>Opening hours</h3>
         <ul class="hours" data-hours>
@@ -87,14 +98,17 @@
           <a href="mailto:counter@koji.example">counter@koji.example</a><br>
           <a href="tel:+31205550142">+31 20 555 0142</a>
         </p>
-        <p style="margin-top:16px" class="no-print"><button class="btn btn-ghost btn-sm" type="button" data-copy="counter@koji.example" data-copy-label="Copied">Copy email</button></p>
+        <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px" class="no-print">
+          <button class="btn btn-ghost btn-sm" type="button" data-copy="counter@koji.example" data-copy-label="Copied">Copy email</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-copy="Havenstraat 14, Amsterdam" data-copy-label="Copied">Copy address</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-copy="+31 20 555 0142" data-copy-label="Copied">Copy phone</button>
+        </p>
       </div>
-      <div>
+      <div data-reveal>
         <div class="map-panel">
           <svg viewBox="0 0 640 460" role="img" aria-label="Illustrated map showing KŌJI on Havenstraat, between the canal and the tram stop">
             <rect x="0" y="0" width="640" height="460" rx="8" fill="#15120f"/>
             <rect x="0" y="0" width="640" height="460" rx="8" fill="none" stroke="#2e2721" stroke-width="2"/>
-            <!-- city blocks -->
             <g fill="#201b17" stroke="#2a241e" stroke-width="1.5">
               <rect x="44" y="52" width="150" height="62" rx="3"/>
               <rect x="44" y="300" width="140" height="90" rx="3"/>
@@ -103,42 +117,34 @@
               <rect x="450" y="52" width="150" height="62" rx="3"/>
               <rect x="450" y="300" width="150" height="90" rx="3"/>
             </g>
-            <!-- canal -->
             <path d="M0 130 C120 106 240 156 400 128 C500 110 580 100 640 112 L640 166 C560 154 480 176 400 180 C240 190 120 156 0 178 Z" fill="#1c3334"/>
             <path d="M0 130 C120 106 240 156 400 128 C500 110 580 100 640 112" fill="none" stroke="#2f5152" stroke-width="2"/>
             <path d="M0 178 C120 156 240 190 400 180 C480 176 560 154 640 166" fill="none" stroke="#2f5152" stroke-width="2"/>
             <text x="54" y="158" style="font-size:11px;fill:#6f9494">Singelgracht</text>
-            <!-- small canal bottom -->
             <path d="M420 460 C430 420 500 400 640 404 L640 444 C540 438 500 448 486 460 Z" fill="#1c3334"/>
             <text x="490" y="432" style="font-size:10px;fill:#6f9494">Zijgracht</text>
-            <!-- streets -->
             <line x1="0" y1="270" x2="640" y2="270" stroke="#3a332c" stroke-width="18"/>
             <line x1="0" y1="270" x2="640" y2="270" stroke="#5a5145" stroke-width="2" stroke-dasharray="10 10"/>
             <line x1="212" y1="30" x2="212" y2="460" stroke="#332d27" stroke-width="12"/>
             <line x1="212" y1="30" x2="212" y2="460" stroke="#5a5145" stroke-width="1.5" stroke-dasharray="8 10"/>
             <line x1="432" y1="30" x2="432" y2="460" stroke="#332d27" stroke-width="12"/>
             <line x1="432" y1="30" x2="432" y2="460" stroke="#5a5145" stroke-width="1.5" stroke-dasharray="8 10"/>
-            <!-- tram line -->
             <line x1="0" y1="282" x2="640" y2="282" stroke="#e0502e" stroke-width="2" stroke-dasharray="5 9" opacity=".85"/>
             <rect x="196" y="278" width="10" height="10" fill="#e0502e"/>
             <text x="44" y="312" style="font-size:11px;fill:#f29a76">Tram 3 · Havenstraat</text>
             <text x="44" y="252" style="font-size:12px;fill:#c3b8a4">Havenstraat</text>
-            <!-- bike racks -->
             <g stroke="#8f8573" stroke-width="2" fill="none">
               <path d="M300 344h14M300 350h14M300 356h14M322 344h14M322 350h14M322 356h14"/>
             </g>
             <text x="296" y="374" style="font-size:10px;fill:#8f8573">bike racks · 8 spots</text>
-            <!-- KŌJI marker -->
             <rect x="384" y="238" width="32" height="32" rx="4" fill="#e0502e" stroke="#12100e" stroke-width="3"/>
             <path d="M400 245c4 5.4 7.5 8 7.5 12.2a7.5 7.5 0 0 1-15 0c0-4.2 3.5-6.8 7.5-12.2Z" fill="#f2ead9"/>
             <rect x="424" y="222" width="186" height="62" rx="4" fill="#f2ead9"/>
             <text x="438" y="248" style="font-family:Georgia,serif;font-size:21px;fill:#1a1714;letter-spacing:.04em">KŌJI</text>
             <text x="438" y="266" style="font-size:10px;fill:#4a4237">Havenstraat 14 · the counter</text>
-            <!-- compass -->
             <circle cx="592" cy="42" r="18" fill="none" stroke="#3a332c" stroke-width="1.5"/>
             <path d="M592 28l5 14-5-3-5 3Z" fill="#c3b8a4"/>
             <text x="588" y="76" style="font-size:10px">N</text>
-            <!-- scale -->
             <line x1="44" y1="426" x2="144" y2="426" stroke="#c3b8a4" stroke-width="2"/>
             <line x1="44" y1="420" x2="44" y2="432" stroke="#c3b8a4" stroke-width="2"/>
             <line x1="144" y1="420" x2="144" y2="432" stroke="#c3b8a4" stroke-width="2"/>
@@ -160,7 +166,7 @@
 
   <section id="notes">
     <div class="wrap two-col">
-      <div class="card">
+      <div class="card" data-reveal>
         <h3>House notes</h3>
         <ul class="note-list">
           <li>Counter seats are walk-in only — put your name down at the door</li>
@@ -171,7 +177,7 @@
           <li>No dogs, except guide dogs</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="card" data-reveal>
         <h3>Access &amp; comfort</h3>
         <ul class="note-list">
           <li>The entrance from Havenstraat is step-free</li>
@@ -186,14 +192,22 @@
 
   <section id="faq">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="section-kicker">questions</span>
           <h2>Before you come</h2>
         </div>
         <p>The things people ask by email, answered once. If yours is not here, write to <a class="link" href="mailto:counter@koji.example">counter@koji.example</a>.</p>
       </div>
-      <div class="faq">
+      <div class="faq-search-row no-print" data-reveal>
+        <label class="menu-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input type="search" data-faq-search placeholder="Search questions" aria-label="Search the FAQ">
+        </label>
+        <span class="faq-count" data-faq-count aria-live="polite">8 of 8 questions</span>
+      </div>
+      <p class="faq-empty" data-faq-empty hidden>No questions match. Write to <a class="link" href="mailto:counter@koji.example">counter@koji.example</a> and we will answer the same day.</p>
+      <div class="faq" data-reveal>
         <details class="faq-item" open>
           <summary>Can I book a table?</summary>
           <p>The counter is walk-in only. Tables for four or more can be requested by email at <a class="link" href="mailto:counter@koji.example">counter@koji.example</a>, ideally two days ahead. We confirm the same day.</p>
@@ -232,7 +246,7 @@
 
   <div class="wrap">
     <nav class="pager" aria-label="Pages">
-      <a href="story.html"><span>Previous</span><strong>Story</strong></a>
+      <a href="gallery.html"><span>Previous</span><strong>Gallery</strong></a>
       <a class="next" href="menu.html"><span>Next</span><strong>Menu</strong></a>
     </nav>
   </div>
@@ -252,6 +266,7 @@
         <a href="menu.html">Menu</a>
         <a href="drinks.html">Drinks</a>
         <a href="story.html">Story</a>
+        <a href="gallery.html">Gallery</a>
         <a href="visit.html">Visit</a>
       </nav>
     </div>

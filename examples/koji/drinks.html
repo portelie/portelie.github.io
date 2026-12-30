@@ -32,10 +32,12 @@
       <a class="nav-link" href="menu.html">Menu</a>
       <a class="nav-link" href="drinks.html" aria-current="page">Drinks</a>
       <a class="nav-link" href="story.html">Story</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
       <a class="nav-link" href="visit.html">Visit</a>
       <span class="open-chip"><span class="dot" aria-hidden="true"></span><span data-open-status>Open now · until 23:30</span></span>
     </nav>
   </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -55,42 +57,87 @@
     </div>
   </div>
 
+  <section id="finder">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="section-kicker">find your pour</span>
+          <h2>Dry or sweet? Light or rich?</h2>
+        </div>
+        <p>Move the two sliders and we will point at the pour that fits your taste. No account, no order — just a suggestion to ask for at the counter.</p>
+      </div>
+      <div class="finder-grid" data-finder data-reveal>
+        <div class="finder-controls">
+          <div class="finder-slider">
+            <label for="finder-sweet">Dry or sweet <strong data-finder-sweet-out>Off-dry</strong></label>
+            <input id="finder-sweet" type="range" min="1" max="5" step="1" value="2" data-finder-sweet>
+            <div class="finder-ticks" aria-hidden="true"><span>Dry</span><span>Balanced</span><span>Sweet</span></div>
+          </div>
+          <div class="finder-slider">
+            <label for="finder-body">Light or rich <strong data-finder-body-out>Medium-light</strong></label>
+            <input id="finder-body" type="range" min="1" max="5" step="1" value="2" data-finder-body>
+            <div class="finder-ticks" aria-hidden="true"><span>Light</span><span>Medium</span><span>Rich</span></div>
+          </div>
+          <p class="finder-hint">The matching pour is highlighted in the list below. Ask for a taste of anything open — the counter will pour you a sip before you decide.</p>
+        </div>
+        <aside class="finder-card" aria-live="polite">
+          <img src="assets/photos/dish-sake.jpg" width="864" height="1152" loading="lazy" data-parallax alt="A stoneware sake carafe and ochoko cup beside two black sesame mochi dusted with kinako">
+          <div class="finder-body">
+            <p class="pc-kicker">our pick for you · <span data-finder-match>100% match</span></p>
+            <h3 data-finder-name>Haru · Junmai Ginjo</h3>
+            <p class="pc-type" data-finder-serve>Chilled · 10 °C · €9 a glass</p>
+            <p class="pc-note" data-finder-note>Clean and rice-forward, with a little pear on the finish. It cuts through sweet tare without fighting the smoke.</p>
+            <div class="finder-meter" aria-hidden="true"><span data-finder-bar></span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <section id="list">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="section-kicker">by the glass and bottle</span>
           <h2>Sake list</h2>
         </div>
         <p>Prices are for a 90 ml pour and a full bottle. Ask for a taste of anything open — the counter will pour you a sip before you decide.</p>
       </div>
-      <ul class="sake-list">
-        <li class="sake-item">
+      <div class="filter-bar filter-row" role="group" aria-label="Filter the sake list by serving temperature" data-reveal>
+        <button class="filter-btn" type="button" data-temp-filter="all" aria-pressed="true">All pours</button>
+        <button class="filter-btn" type="button" data-temp-filter="chilled" aria-pressed="false">Chilled</button>
+        <button class="filter-btn" type="button" data-temp-filter="cellar" aria-pressed="false">Cellar cool</button>
+        <button class="filter-btn" type="button" data-temp-filter="room" aria-pressed="false">Room</button>
+        <button class="filter-btn" type="button" data-temp-filter="warm" aria-pressed="false">Warm</button>
+        <span class="filter-count" data-temp-count aria-live="polite">Showing 6 of 6 pours</span>
+      </div>
+      <ul class="sake-list" data-sake-list data-reveal-group>
+        <li class="sake-item" data-sake="haru" data-temp="chilled" data-reveal>
           <div class="sake-name">Haru · Junmai Ginjo<small>Junmai Ginjo · Niigata</small></div>
           <p class="sake-desc">Clean and rice-forward, with a little pear on the finish. Our house pour for the charcoal — it cuts through sweet tare without fighting the smoke.</p>
           <div class="sake-price">€9<small>glass · €52 / 720 ml</small></div>
         </li>
-        <li class="sake-item">
+        <li class="sake-item" data-sake="kuro" data-temp="warm" data-reveal>
           <div class="sake-name">Kuro · Junmai<small>Junmai · Hiroshima</small></div>
           <p class="sake-desc">Fuller body and a soft umami finish. Warms up beautifully; this is the one to order when the wagyu comes off the grill.</p>
           <div class="sake-price">€11<small>glass · €58 / 720 ml</small></div>
         </li>
-        <li class="sake-item">
+        <li class="sake-item" data-sake="shio" data-temp="chilled" data-reveal>
           <div class="sake-name">Shio · Namazake<small>Namazake · Hyogo</small></div>
           <p class="sake-desc">Unpasteurised, lightly sparkling, with citrus on the nose. Kept cold and poured young; it loves raw fish and green chili.</p>
           <div class="sake-price">€10<small>glass · €60 / 500 ml</small></div>
         </li>
-        <li class="sake-item">
+        <li class="sake-item" data-sake="ume" data-temp="room" data-reveal>
           <div class="sake-name">Ume · Umeshu<small>Umeshu · plum, sugar, salt</small></div>
           <p class="sake-desc">Plum sweetness with a little salt at the end. Served at room temperature; a short pour is enough with dessert.</p>
           <div class="sake-price">€8<small>glass · €44 / 500 ml</small></div>
         </li>
-        <li class="sake-item">
+        <li class="sake-item" data-sake="to" data-temp="cellar" data-reveal>
           <div class="sake-name">Tō · Tokubetsu Junmai<small>Tokubetsu Junmai · Yamagata</small></div>
           <p class="sake-desc">Dry and quiet, with a faint cedar edge. The most flexible pour on the list: good with raw, grilled and rice.</p>
           <div class="sake-price">€9.50<small>glass · €50 / 720 ml</small></div>
         </li>
-        <li class="sake-item">
+        <li class="sake-item" data-sake="muroka" data-temp="chilled" data-reveal>
           <div class="sake-name">Muroka · Junmai Muroka<small>unfiltered · bottle only · Gifu</small></div>
           <p class="sake-desc">Unfiltered and a little wild, with rice sweetness and a dry finish. Only 720 ml, only when the room is full enough to finish it.</p>
           <div class="sake-price">€74<small>720 ml bottle</small></div>
@@ -101,30 +148,30 @@
 
   <section id="guide">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="section-kicker">pairing guide</span>
           <h2>What to drink with what</h2>
         </div>
         <p>Four pairings that never leave the list. For the interactive version, pick a plate on the <a class="link" href="index.html#pairing">home page</a>.</p>
       </div>
-      <ul class="sake-list">
-        <li class="sake-item">
+      <ul class="sake-list" data-reveal-group>
+        <li class="sake-item" data-reveal>
           <div class="sake-name">Negima<small>chicken thigh · leek · tare</small></div>
           <p class="sake-desc">Haru · Junmai Ginjo — chilled at 10 °C. Clean and rice-forward, with pear on the finish.</p>
           <div class="sake-price">€9<small>glass</small></div>
         </li>
-        <li class="sake-item">
+        <li class="sake-item" data-reveal>
           <div class="sake-name">Wagyu skirt<small>charred onion · sansho</small></div>
           <p class="sake-desc">Kuro · Junmai — warmed to 40 °C. Rounder and fuller next to the fat of the skirt.</p>
           <div class="sake-price">€11<small>glass</small></div>
         </li>
-        <li class="sake-item">
+        <li class="sake-item" data-reveal>
           <div class="sake-name">Hamachi crudo<small>ponzu · green chili · coriander</small></div>
           <p class="sake-desc">Shio · Namazake — chilled at 8 °C. Soft sparkle and citrus to cool the chili.</p>
           <div class="sake-price">€10<small>glass</small></div>
         </li>
-        <li class="sake-item">
+        <li class="sake-item" data-reveal>
           <div class="sake-name">Black sesame mochi<small>kinako · brown sugar</small></div>
           <p class="sake-desc">Ume · Umeshu — room temperature. Plum sweetness against toasted sesame.</p>
           <div class="sake-price">€8<small>glass</small></div>
@@ -135,69 +182,70 @@
 
   <section id="glossary">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="section-kicker">sake, briefly</span>
           <h2>Four words on the list</h2>
         </div>
         <p>You do not need to memorise any of this. Ask at the counter and we will pour you a taste while you decide.</p>
       </div>
-      <div class="term-grid">
-        <div class="term">
+      <div class="term-grid" data-reveal-group>
+        <div class="term" data-reveal>
           <h3>Junmai</h3>
           <p>Pure rice sake: rice, water, koji and yeast, with no added alcohol. Fuller and rounder — Kuro is the one on our list.</p>
         </div>
-        <div class="term">
+        <div class="term" data-reveal>
           <h3>Ginjo</h3>
           <p>Made with rice polished further, fermented cooler and slower. Lighter, more aromatic — Haru is our Junmai Ginjo.</p>
         </div>
-        <div class="term">
+        <div class="term" data-reveal>
           <h3>Namazake</h3>
           <p>Unpasteurised sake, kept cold and drunk young. It can be lightly sparkling — Shio is the one to try first.</p>
         </div>
-        <div class="term">
+        <div class="term" data-reveal>
           <h3>Umeshu</h3>
           <p>Not sake in the strict sense: unripe plums steeped in alcohol and sugar. Sweet, a little tart, served at room temperature.</p>
         </div>
       </div>
-      <div class="temp-scale">
+      <div class="temp-scale" data-reveal>
         <h3>How we serve it</h3>
         <div class="temp-bar">
-          <div class="temp-seg"><strong>8–10 °C</strong><span>Chilled · Shio, Haru</span></div>
-          <div class="temp-seg"><strong>12–15 °C</strong><span>Cellar cool · Tō</span></div>
-          <div class="temp-seg"><strong>18–20 °C</strong><span>Room · Ume</span></div>
-          <div class="temp-seg hot"><strong>40–45 °C</strong><span>Warm · Kuro</span></div>
+          <button class="temp-seg" type="button" data-temp-jump="chilled"><strong>8–10 °C</strong><span>Chilled · Shio, Haru</span></button>
+          <button class="temp-seg" type="button" data-temp-jump="cellar"><strong>12–15 °C</strong><span>Cellar cool · Tō</span></button>
+          <button class="temp-seg" type="button" data-temp-jump="room"><strong>18–20 °C</strong><span>Room · Ume</span></button>
+          <button class="temp-seg hot" type="button" data-temp-jump="warm"><strong>40–45 °C</strong><span>Warm · Kuro</span></button>
         </div>
+        <p class="temp-scale-note">Tap a temperature to filter the sake list above.</p>
       </div>
     </div>
   </section>
 
   <section id="soft">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="section-kicker">beer, tea and soft</span>
           <h2>No cocktails, no fuss</h2>
         </div>
         <p>Everything here is made to go with smoke: cold tea, a dry lager and a soda that cuts through fat.</p>
       </div>
-      <ul class="sake-list">
-        <li class="sake-item">
+      <ul class="sake-list" data-reveal-group>
+        <li class="sake-item" data-reveal>
           <div class="sake-name">Barley tea<small>mugicha · served cold</small></div>
           <p class="sake-desc">Roasted barley, brewed strong and kept cold. The house default between plates.</p>
           <div class="sake-price">€4<small>glass</small></div>
         </li>
-        <li class="sake-item">
+        <li class="sake-item" data-reveal>
           <div class="sake-name">Cold brew green tea<small>sencha · unsweetened</small></div>
           <p class="sake-desc">Steeped overnight, grassy and clean. Good with raw fish and rice.</p>
           <div class="sake-price">€4<small>glass</small></div>
         </li>
-        <li class="sake-item">
+        <li class="sake-item" data-reveal>
           <div class="sake-name">Yuzu soda<small>yuzu · soda · no sugar syrup</small></div>
           <p class="sake-desc">Sharp and bright, with a little peel bitterness. Cuts through anything fried or fatty.</p>
           <div class="sake-price">€5<small>glass</small></div>
         </li>
-        <li class="sake-item">
+        <li class="sake-item" data-reveal>
           <div class="sake-name">Japanese rice lager<small>330 ml · dry</small></div>
           <p class="sake-desc">Crisp, dry and cold. The only beer we pour.</p>
           <div class="sake-price">€5<small>bottle</small></div>
@@ -229,6 +277,7 @@
         <a href="menu.html">Menu</a>
         <a href="drinks.html">Drinks</a>
         <a href="story.html">Story</a>
+        <a href="gallery.html">Gallery</a>
         <a href="visit.html">Visit</a>
       </nav>
     </div>
