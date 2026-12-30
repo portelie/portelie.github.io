@@ -254,6 +254,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* Pinned top bar and zoom/overflow guards */
+html{overflow-x:hidden;overflow-x:clip;scroll-padding-top:90px}
+body{overflow-x:hidden;overflow-x:clip;padding-top:73px}
+.site-head{position:fixed;top:0;left:0;right:0;width:100%;z-index:40;background:rgba(241,235,223,.97)}
+.skip{z-index:60}
+@media (max-width:860px){.nav{top:73px;max-height:calc(100vh - 73px);overflow-y:auto;-webkit-overflow-scrolling:touch}}
 </style>
 </head>
 <body>

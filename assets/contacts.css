@@ -228,6 +228,16 @@ html[data-static] [data-reveal]{opacity:1!important;transform:none!important}
   .foot-row a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
   .foot-links{gap:12px}
 }
+
+/* Pinned top bar and zoom/overflow guards */
+html{overflow-x:hidden;overflow-x:clip;scroll-padding-top:88px}
+body{overflow-x:hidden;overflow-x:clip;padding-top:65px}
+.site-head{position:fixed;top:0;left:0;right:0;width:100%;z-index:40;background:rgba(245,242,234,.96)}
+.skip{z-index:60}
+@media (max-width:820px){
+  .nav{top:65px;max-height:calc(100vh - 65px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}

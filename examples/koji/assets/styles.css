@@ -542,6 +542,15 @@ body.lb-open{overflow:hidden}
   .foot-nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
   .pager a{min-height:56px}
 }
+
+/* Pinned top bar and zoom/overflow guards */
+html{overflow-x:hidden;overflow-x:clip;scroll-padding-top:calc(var(--head) + 20px)}
+body{overflow-x:hidden;overflow-x:clip;padding-top:calc(var(--head) + 1px)}
+.site-head{position:fixed;top:0;left:0;right:0;width:100%;z-index:40}
+@media (max-width:920px){
+  .nav{top:calc(var(--head) + 1px);max-height:calc(100vh - var(--head) - 1px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
