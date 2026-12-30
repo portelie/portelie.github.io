@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>portel — Telegram bots, shops and parsers built for your task</title>
+<meta name="description" content="Developer portfolio: custom Telegram bots, auto-delivery shops, parsers and monitoring. Python, SQLite, Telegram Bot API.">
+<link rel="alternate" hreflang="ru" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f2ea;
+  --paper-raised:#fbf9f4;
+  --ink:#1c1b18;
+  --ink-2:#4b463d;
+  --muted:#766e5f;
+  --line:rgba(28,27,24,.11);
+  --line-strong:rgba(28,27,24,.2);
+  --blueprint:#1d4f91;
+  --blueprint-ink:#173f75;
+  --blueprint-soft:rgba(29,79,145,.08);
+  --ok:#1f7a4d;
+  --ok-soft:rgba(31,122,77,.12);
+  --radius-s:6px;
+  --radius-m:10px;
+  --radius-l:16px;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--paper);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:120px 120px;
+  background-position:-1px -1px;
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg,rgba(245,242,234,.82),rgba(245,242,234,.94) 38%,var(--paper) 100%);
+  z-index:-1;
+  pointer-events:none;
+}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--blueprint);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100%);margin:0 auto;padding:0 24px}
+@media (min-width:900px){.wrap{padding:0 40px}}
+
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:var(--radius-s);z-index:20}
+.skip:focus{left:8px}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:10;background:rgba(245,242,234,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.head-row{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.brand .mark{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--blueprint);border:1px solid var(--line-strong);border-radius:var(--radius-s);padding:2px 6px;line-height:1.3}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a.nav-link{text-decoration:none;font-size:14px;color:var(--ink-2);transition:color .16s var(--ease)}
+.nav a.nav-link:hover{color:var(--ink)}
+.nav a.nav-link.lang{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line-strong);border-radius:6px;padding:5px 9px;line-height:1}
+.nav a.nav-link.lang:hover{border-color:var(--ink-2)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:44px;padding:0 20px;border-radius:var(--radius-m);
+  font:500 15px/1 var(--font);text-decoration:none;cursor:pointer;
+  border:1px solid transparent;
+  transition:background-color .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease),transform .1s var(--ease);
+}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--blueprint);color:#fff}
+.btn-primary:hover{background:var(--blueprint-ink)}
+.btn-secondary{background:var(--paper-raised);border-color:var(--line-strong);color:var(--ink)}
+.btn-secondary:hover{border-color:var(--ink-2)}
+.btn-sm{height:34px;padding:0 14px;font-size:14px;border-radius:8px}
+.menu-btn{display:none;height:36px;width:36px;align-items:center;justify-content:center;background:var(--paper-raised);border:1px solid var(--line-strong);border-radius:8px;cursor:pointer;color:var(--ink)}
+.menu-btn svg{width:18px;height:18px}
+@media (max-width:820px){
+  .menu-btn{display:inline-flex}
+  .nav{position:absolute;top:64px;left:0;right:0;background:var(--paper-raised);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 16px;display:none}
+  .nav.open{display:flex}
+  .nav a.nav-link{padding:12px 0;font-size:16px;border-bottom:1px solid var(--line)}
+  .nav a.nav-link.lang{border-bottom:1px solid var(--line);border-radius:0;border-left:0;border-right:0;border-top:0;padding:12px 0}
+  .nav .btn{margin-top:12px}
+}
+
+/* Hero */
+.hero{padding:56px 0 80px}
+@media (min-width:900px){.hero{padding:48px 0 72px;min-height:calc(100vh - 64px);display:flex;align-items:center}}
+.hero-grid{display:grid;gap:48px;align-items:center;width:100%}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.04fr .96fr;gap:56px}}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 20px}
+.hero h1{
+  margin:0 0 20px;font-size:clamp(34px,4.4vw,56px);line-height:1.06;font-weight:500;letter-spacing:-.026em;
+  max-width:15ch;
+}
+.hero .lead{font-size:18px;line-height:1.5;color:var(--ink-2);max-width:38rem;margin:0 0 28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.hero-facts li{display:flex;align-items:center;gap:8px}
+.hero-facts .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+
+/* Preview */
+.preview{position:relative}
+.preview::before{
+  content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-l);z-index:0;
+}
+.window{position:relative;z-index:1;background:var(--paper-raised);border:1px solid var(--line-strong);border-radius:var(--radius-l);box-shadow:0 18px 40px -24px rgba(28,27,24,.35);overflow:hidden}
+.window-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.window-dots{display:flex;gap:6px}
+.window-dots i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
+.window-title{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.chat{background:#eef1f4;padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px}
+.chat-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(28,27,24,.08)}
+.chat-avatar{width:36px;height:36px;border-radius:50%;background:#1f7a4d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.chat-name{font-weight:600;font-size:14px;line-height:1.2}
+.chat-status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.chat-status i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.msg{max-width:88%;padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.4;color:#1b2733;white-space:pre-line}
+.msg.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 1px 1px rgba(15,30,60,.07)}
+.msg.user{background:#d5f0cd;align-self:flex-end;border-bottom-right-radius:4px}
+.msg .mono{font-family:var(--mono);font-size:12.5px;background:#f2f5f8;border:1px dashed #b8c4cf;border-radius:6px;padding:6px 8px;margin-top:6px;display:block}
+.kbd-row{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.kbd-btn{background:#f1f6fb;border:1px solid #c5d6e6;color:#2b6cb0;border-radius:8px;padding:7px 10px;font-size:13px;text-align:center;font-weight:500}
+.kbd-btn.primary{background:#2b6cb0;border-color:#2b6cb0;color:#fff}
+.chat-input{margin:0 14px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;color:var(--muted)}
+.title-block{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-strong);background:var(--paper-raised);margin:0}
+.title-block div{padding:10px 12px;border-right:1px solid var(--line)}
+.title-block div:last-child{border-right:0}
+.title-block dt{font-family:var(--mono);font-size:11px;color:var(--muted);margin:0 0 2px}
+.title-block dd{margin:0;font-size:12.5px;color:var(--ink);font-weight:500}
+@media (max-width:520px){.title-block{grid-template-columns:1fr}.title-block div{border-right:0;border-bottom:1px solid var(--line)}.title-block div:last-child{border-bottom:0}}
+
+/* Sections */
+section{padding:80px 0;border-top:1px solid var(--line)}
+@media (min-width:900px){section{padding:104px 0}}
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;margin-bottom:40px}
+.section-head h2{margin:0;font-size:clamp(26px,3.2vw,36px);line-height:1.12;font-weight:500;letter-spacing:-.02em}
+.section-head p{margin:0;color:var(--muted);font-size:15px;max-width:34rem}
+
+/* Works */
+.work-featured{display:grid;gap:32px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.work-featured{grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}}
+.work-meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.work-featured h3{margin:0 0 12px;font-size:24px;line-height:1.2;font-weight:500;letter-spacing:-.015em}
+.work-featured p{margin:0 0 20px;color:var(--ink-2);font-size:15.5px;line-height:1.55;max-width:36rem}
+.spec-list{margin:0;border-top:1px solid var(--line);display:grid;gap:0}
+.spec-list div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.spec-list dt{color:var(--muted);margin:0}
+.spec-list dd{margin:0;color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{font:500 13px/1 var(--font);height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);cursor:pointer;transition:background-color .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease)}
+.tab:hover{border-color:var(--ink-2);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.shot{margin:0;border:1px solid var(--line-strong);border-radius:var(--radius-l);overflow:hidden;background:var(--paper-raised)}
+.shot img{width:100%;height:auto;aspect-ratio:1366/768;object-fit:cover}
+.shot figcaption{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.works-list{display:grid;gap:0}
+.work-row{display:grid;gap:16px;padding:32px 0;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.work-row{grid-template-columns:72px 1fr 280px;gap:32px;align-items:start}}
+.work-row .num{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:4px}
+.work-row h3{margin:0 0 8px;font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.01em}
+.work-row p{margin:0 0 14px;color:var(--ink-2);font-size:15px;line-height:1.55;max-width:44rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{font-family:var(--mono);font-size:12px;color:var(--ink-2);background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-s);padding:3px 8px}
+.work-thumb{margin:0;border:1px solid var(--line-strong);border-radius:var(--radius-m);overflow:hidden;background:var(--paper-raised)}
+.work-thumb img{width:100%;height:auto;aspect-ratio:1366/768;object-fit:cover}
+.code-card{background:#15181d;border-radius:var(--radius-m);padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:1.6;color:#d5dee8;overflow-x:auto}
+.code-card .c{color:#8fa3b8}
+.code-card .g{color:#8fd6a6}
+.code-card .y{color:#e8c97a}
+
+/* Services */
+.price-table{border-top:1px solid var(--line-strong)}
+.price-row{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.price-row{grid-template-columns:1.2fr 1.6fr 140px 140px;align-items:start}}
+.price-row h3{margin:0;font-size:16px;font-weight:500;line-height:1.35}
+.price-row p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.5}
+.price-row .term{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.price-row .cost{font-size:16px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-row .cost small{display:block;font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--muted)}
+@media (max-width:899px){
+  .price-row{grid-template-columns:1fr auto}
+  .price-row p{grid-column:1/-1;grid-row:2}
+  .price-row .term{grid-column:1;grid-row:3}
+  .price-row .cost{grid-column:2;grid-row:1}
+}
+.price-note{margin:20px 0 0;font-size:13px;color:var(--muted);max-width:46rem}
+
+/* About */
+.about-grid{display:grid;gap:32px;align-items:start}
+@media (min-width:900px){.about-grid{grid-template-columns:.85fr 1.15fr;gap:56px}}
+.id-card{background:var(--paper-raised);border:1px solid var(--line-strong);border-radius:var(--radius-l);padding:24px;box-shadow:0 16px 36px -28px rgba(28,27,24,.4)}
+.id-top{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.id-mark{width:48px;height:48px;border-radius:10px;border:1px solid var(--line-strong);background:var(--blueprint-soft);color:var(--blueprint);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:500;font-size:16px;letter-spacing:.02em;flex:none}
+.id-name{font-size:17px;font-weight:600;line-height:1.25}
+.id-role{font-size:13px;color:var(--muted);margin-top:2px}
+.id-specs div{grid-template-columns:104px 1fr}
+.about-title{margin:0 0 16px;font-size:clamp(24px,2.9vw,32px);line-height:1.16;font-weight:500;letter-spacing:-.02em}
+.about-text{margin:0 0 14px;color:var(--ink-2);font-size:15.5px;line-height:1.58;max-width:42rem}
+.contact-list{display:grid;gap:8px;margin-top:24px}
+@media (min-width:620px){.contact-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.contact{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:var(--paper-raised);border:1px solid var(--line-strong);border-radius:var(--radius-m);text-decoration:none;transition:border-color .16s var(--ease),background-color .16s var(--ease)}
+.contact:hover{border-color:var(--ink-2);background:#fff}
+.contact-label{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.contact-value{font-size:14px;color:var(--ink);word-break:break-word}
+
+/* Examples */
+.example-list{border-top:1px solid var(--line-strong)}
+.example-row{display:grid;gap:8px;padding:22px 0;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.example-row{grid-template-columns:1fr 1.25fr auto;gap:24px;align-items:center}}
+.example-head h3{margin:0 0 4px;font-size:17px;font-weight:500}
+.example-meta{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.example-row p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.5}
+.example-links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+.example-links a{color:var(--blueprint);text-decoration:none;border-bottom:1px solid rgba(29,79,145,.35);white-space:nowrap}
+.example-links a:hover{border-color:var(--blueprint)}
+
+/* Process */
+.steps{display:grid;gap:0;counter-reset:step;border-top:1px solid var(--line)}
+@media (min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{padding:24px 24px 24px 0;border-bottom:1px solid var(--line);counter-increment:step}
+@media (min-width:900px){.step{border-bottom:0;border-right:1px solid var(--line);padding:24px 24px 8px 0}.step:last-child{border-right:0}.step+.step{padding-left:24px}}
+.step::before{content:counter(step,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--blueprint);display:block;margin-bottom:12px}
+.step h3{margin:0 0 8px;font-size:17px;font-weight:500}
+.step p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.55}
+
+/* CTA */
+.cta{padding:80px 0 96px;border-top:1px solid var(--line)}
+.cta-box{display:grid;gap:24px;align-items:center;padding:32px;background:var(--paper-raised);border:1px solid var(--line-strong);border-radius:var(--radius-l)}
+@media (min-width:900px){.cta-box{grid-template-columns:1.4fr auto;padding:40px 48px;gap:40px}}
+.cta-box h2{margin:0 0 8px;font-size:clamp(24px,2.8vw,32px);line-height:1.15;font-weight:500;letter-spacing:-.02em}
+.cta-box p{margin:0;color:var(--ink-2);font-size:15px;max-width:40rem}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:13px;color:var(--muted)}
+.foot-row a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.foot-row a:hover{color:var(--ink);border-color:var(--ink-2)}
+.foot-links{display:inline-flex;gap:8px;align-items:center}
+.foot-mono{font-family:var(--mono);font-size:12px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="portel — home">
+      <span class="mark">dev</span>
+      <span>portel</span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a class="nav-link" href="#works">Works</a>
+      <a class="nav-link" href="#services">Services</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#process">Process</a>
+      <a class="nav-link lang" href="../" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <a class="btn btn-primary btn-sm" href="https://funpay.com/users/12035071/" target="_blank" rel="noopener">Message on FunPay</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Telegram bots · shops · parsers</p>
+        <h1>Telegram bots built for your task, from code to launch</h1>
+        <p class="lead">Python, SQLite, Telegram Bot API. I build auto-delivery shop bots, parsers with reports, or improve an existing bot. Source code, a README and three days of fixes are included.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://funpay.com/users/12035071/" target="_blank" rel="noopener">Message on FunPay</a>
+          <a class="btn btn-secondary" href="#works">See the work</a>
+        </div>
+        <ul class="hero-facts">
+          <li><span class="dot" aria-hidden="true"></span>9 lots on FunPay</li>
+          <li>15 tests in the parser</li>
+          <li>6 tests in the shop bot</li>
+          <li>Runs 24/7 on systemd</li>
+        </ul>
+      </div>
+
+      <div class="preview" aria-label="Shop bot demo">
+        <div class="window">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-title">shop bot · demo</span>
+          </div>
+          <div class="chat">
+            <div class="chat-head">
+              <span class="chat-avatar" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v10H8l-4 3V7z"/></svg>
+              </span>
+              <div>
+                <div class="chat-name">Shop bot</div>
+                <div class="chat-status"><i aria-hidden="true"></i>online</div>
+              </div>
+            </div>
+            <div class="msg bot">Hi! This is a digital goods shop. Pick a section:
+              <span class="kbd-row">
+                <span class="kbd-btn">Catalog</span>
+                <span class="kbd-btn">My orders</span>
+                <span class="kbd-btn">Help</span>
+              </span>
+            </div>
+            <div class="msg bot">Available items:
+1. 30-day key — 490 ₽
+2. 90-day key — 1 190 ₽
+              <span class="kbd-row"><span class="kbd-btn primary">Buy — 490 ₽</span></span>
+            </div>
+            <div class="msg user">Buy — 490 ₽</div>
+            <div class="msg bot">Payment received. Your item:
+              <span class="mono">KEY-7F3A-92C1-4D08</span>
+            </div>
+          </div>
+          <div class="chat-input"><span>Message</span><span>→</span></div>
+          <dl class="title-block">
+            <div><dt>Stack</dt><dd>Python · PTB 22 · SQLite</dd></div>
+            <div><dt>Payment</dt><dd>manual / Telegram Stars</dd></div>
+            <div><dt>Checks</dt><dd>6 tests passing</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Works</h2>
+        <p>Ready-made projects you can buy or order for your own task on FunPay.</p>
+      </div>
+
+      <article class="work-featured">
+        <div>
+          <p class="work-meta">01 · ready product and turnkey service</p>
+          <h3>Auto-delivery Telegram shop bot</h3>
+          <p>Product catalog, key stock, instant delivery after payment, an admin panel right in the chat and stats. Payment works via manual admin approval or Telegram Stars. The source code is sold as a separate lot with auto-delivery.</p>
+          <dl class="spec-list">
+            <div><dt>Stack</dt><dd>Python 3.10+, python-telegram-bot 22.x, SQLite</dd></div>
+            <div><dt>What's inside</dt><dd>catalog, stock, orders, license keys, stats, README</dd></div>
+            <div><dt>Checks</dt><dd>6 pytest tests: purchase, double payment, cancel, stock, stats, license</dd></div>
+            <div><dt>Where to get</dt><dd>FunPay lot — source code 490 ₽, turnkey build from 2 900 ₽</dd></div>
+          </dl>
+        </div>
+        <div>
+          <div class="tabs" role="tablist" aria-label="Shop bot screenshots">
+            <button class="tab" role="tab" id="tab-shop" aria-controls="shot-panel" aria-selected="true" data-img="../assets/1-shop.png" data-caption="Buyer chat: catalog → payment → key delivery">Buyer chat</button>
+            <button class="tab" role="tab" id="tab-admin" aria-controls="shot-panel" aria-selected="false" data-img="../assets/2-admin.png" data-caption="Admin panel: products, stock, orders, stats">Admin panel</button>
+          </div>
+          <figure class="shot" id="shot-panel" role="tabpanel" aria-labelledby="tab-shop">
+            <img id="shot-img" src="../assets/1-shop.png" width="1366" height="768" alt="Buyer chat: catalog, payment and key delivery">
+            <figcaption><span id="shot-cap">Buyer chat: catalog → payment → key delivery</span><span>1366×768</span></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <div class="works-list">
+        <article class="work-row">
+          <span class="num">02</span>
+          <div>
+            <h3>Parser and monitoring with Telegram reports</h3>
+            <p>Tracks prices, availability and new items on websites and in JSON APIs. Parses HTML with selectors, JSON by paths and text with regex, keeps history in SQLite and sends a Telegram report whenever something changes. Runs on the Python standard library alone — no external dependencies.</p>
+            <ul class="tags">
+              <li>Python stdlib</li>
+              <li>SQLite</li>
+              <li>HTML / JSON / regex</li>
+              <li>15 tests</li>
+              <li>source 690 ₽</li>
+            </ul>
+          </div>
+          <figure class="work-thumb">
+            <img src="../assets/3-parser.png" width="1366" height="768" loading="lazy" alt="Monitoring report in Telegram: new items and price changes">
+          </figure>
+        </article>
+
+        <article class="work-row">
+          <span class="num">03</span>
+          <div>
+            <h3>Seller automation on FunPay</h3>
+            <p>Scripts for my own shop: scheduled lot bumps, publishing new offers, bulk updates of prices, descriptions and images. They read the session from Firefox, pass the two-step bump confirmation and write a log.</p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>systemd timer</li>
+              <li>HTTP session</li>
+              <li>9 lots managed</li>
+            </ul>
+          </div>
+          <div class="code-card" aria-label="Lot bump script output">
+<span class="c">$ python3 raise_lots.py</span><br>
+{<span class="g">"error"</span>: false, <span class="g">"msg"</span>: <span class="y">"Ваши предложения подняты."</span>,<br>
+ <span class="g">"wait"</span>: 14400,<br>
+ <span class="g">"unlock_at"</span>: <span class="y">"2026-12-30T15:39:00Z"</span>}<br>
+<br>
+<span class="c">$ systemctl --user list-timers</span><br>
+funpay-raise.timer 00/4:10:00
+          </div>
+        </article>
+
+        <article class="work-row">
+          <span class="num">04</span>
+          <div>
+            <h3>Running a Telegram bot on a VPS 24/7</h3>
+            <p>Installing dependencies, configuring the environment and database, autostart via systemd with restart on crash, logs and a short management guide. Docker on request.</p>
+            <ul class="tags">
+              <li>Linux</li>
+              <li>systemd</li>
+              <li>Docker</li>
+              <li>from 590 ₽</li>
+            </ul>
+          </div>
+          <figure class="work-thumb">
+            <img src="../assets/4-vps.png" width="1366" height="768" loading="lazy" alt="Terminal: bot service active running and a restart">
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Services</h2>
+        <p>Prices are a starting point. We agree on the exact scope, price and deadline in the FunPay chat before payment.</p>
+      </div>
+      <div class="price-table">
+        <div class="price-row">
+          <h3>Custom Telegram bot</h3>
+          <p>Menus and buttons, commands, requests, SQLite, admin panel, data export, API integrations.</p>
+          <span class="term">1–2 days</span>
+          <span class="cost">from 790 ₽<small>19 ₽/unit in the lot</small></span>
+        </div>
+        <div class="price-row">
+          <h3>Auto-delivery shop bot</h3>
+          <p>Catalog, stock, auto-delivery, license keys, admin panel, stats, order notifications.</p>
+          <span class="term">3–5 days</span>
+          <span class="cost">from 2 900 ₽<small>49 ₽/unit in the lot</small></span>
+        </div>
+        <div class="price-row">
+          <h3>Parser and monitoring</h3>
+          <p>Prices, availability, promos and listings; Telegram reports, scheduled runs, source code and guide.</p>
+          <span class="term">1–3 days</span>
+          <span class="cost">from 1 490 ₽<small>29 ₽/unit in the lot</small></span>
+        </div>
+        <div class="price-row">
+          <h3>Mini App, integrations, payments</h3>
+          <p>Telegram WebApp, payment setup (Telegram Stars, YooKassa, SBP), CRM, spreadsheets, APIs.</p>
+          <span class="term">7–14 days</span>
+          <span class="cost">from 5 900 ₽<small>149 ₽/unit in the lot</small></span>
+        </div>
+        <div class="price-row">
+          <h3>Bot fixes and improvements</h3>
+          <p>Bug fixes, new buttons and sections, dependency updates, moving to another server.</p>
+          <span class="term">1–2 days</span>
+          <span class="cost">from 790 ₽<small>39 ₽/unit in the lot</small></span>
+        </div>
+        <div class="price-row">
+          <h3>Deploying a bot on a VPS 24/7</h3>
+          <p>Installing and configuring the bot, systemd autostart, logs, management guide.</p>
+          <span class="term">1 day</span>
+          <span class="cost">from 590 ₽<small>29 ₽/unit in the lot</small></span>
+        </div>
+        <div class="price-row">
+          <h3>Ready-made source code</h3>
+          <p>Auto-delivery shop bot and parser-monitoring: code, README, .env.example, license key, 3 months of updates.</p>
+          <span class="term">auto-delivery</span>
+          <span class="cost">490 / 690 ₽<small>FunPay lots</small></span>
+        </div>
+      </div>
+      <p class="price-note">The lot price is a starting price per unit: the final amount is set by the number of units for the scope of work. Payment and chat stay inside FunPay.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="id-card" aria-label="Developer card">
+          <div class="id-top">
+            <span class="id-mark" aria-hidden="true">PS</span>
+            <div>
+              <div class="id-name">Portel Spasov</div>
+              <div class="id-role">Telegram bot and automation developer</div>
+            </div>
+          </div>
+          <dl class="spec-list id-specs">
+            <div><dt>Stack</dt><dd>Python, SQLite, Telegram Bot API, Linux</dd></div>
+            <div><dt>Format</dt><dd>I write, deploy and answer myself</dd></div>
+            <div><dt>Payment</dt><dd>via FunPay, chat there too</dd></div>
+            <div><dt>After delivery</dt><dd>source code, README, 3 days of fixes</dd></div>
+          </dl>
+        </div>
+        <div>
+          <p class="work-meta">About me</p>
+          <h2 class="about-title">I build bots myself — from brief to server launch</h2>
+          <p class="about-text">My name is Portel Spasov. I write Telegram bots and automation in Python: auto-delivery shops, parsers and monitoring, Mini Apps, fixing and improving existing bots.</p>
+          <p class="about-text">I work through FunPay: that's where my service listings, reviews and all messages live. I answer personally, no managers, within 15 minutes during working hours. We agree on scope, price and deadline before payment; after delivery you get the code, a guide and three days of bug fixes.</p>
+          <div class="contact-list" id="contacts">
+            <a class="contact" href="https://funpay.com/users/12035071/" target="_blank" rel="noopener">
+              <span class="contact-label">FunPay</span>
+              <span class="contact-value">funpay.com/users/12035071</span>
+            </a>
+            <a class="contact" href="https://github.com/portelie" target="_blank" rel="noopener">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">github.com/portelie</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Open examples</h2>
+        <p>Small open-source projects on GitHub that show how I write code.</p>
+      </div>
+      <div class="example-list">
+        <article class="example-row">
+          <div class="example-head">
+            <h3>Minimal bot on pure Python</h3>
+            <span class="example-meta">5 tests · dialogue without a token</span>
+          </div>
+          <p>The demo shows a normal chat with a bot without a token: buttons, a counter and notes in SQLite. Under the hood — long polling over the Bot API with no frameworks.</p>
+          <div class="example-links">
+            <a href="https://github.com/portelie/portelie.github.io/tree/main/examples/bot-starter" target="_blank" rel="noopener">Source on GitHub</a>
+          </div>
+        </article>
+        <article class="example-row">
+          <div class="example-head">
+            <h3>Mini price monitor</h3>
+            <span class="example-meta">5 tests · HTML + JSON</span>
+          </div>
+          <p>Parses catalog cards and reports in plain language what got cheaper, what got more expensive, what appeared and what disappeared.</p>
+          <div class="example-links">
+            <a href="https://github.com/portelie/portelie.github.io/tree/main/examples/price-watch" target="_blank" rel="noopener">Source on GitHub</a>
+          </div>
+        </article>
+        <article class="example-row">
+          <div class="example-head">
+            <h3>Telegram Mini App order calculator</h3>
+            <span class="example-meta">single HTML file</span>
+          </div>
+          <p>Tick what you need and see a price and time range right away. The “Copy the brief” button collects a short description. Works in Telegram and in a browser.</p>
+          <div class="example-links">
+            <a href="../examples/mini-app/" target="_blank" rel="noopener">Open demo</a>
+            <a href="https://github.com/portelie/portelie.github.io/tree/main/examples/mini-app" target="_blank" rel="noopener">Source on GitHub</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How the work goes</h2>
+        <p>One round of questions, a fixed price, tested code and a guide.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Your task</h3>
+          <p>Message me on FunPay with what the bot or parser should do and share examples.</p>
+        </div>
+        <div class="step">
+          <h3>Scope and price</h3>
+          <p>We agree on features, deadline and final amount; it's fixed before payment.</p>
+        </div>
+        <div class="step">
+          <h3>Build</h3>
+          <p>I write the code, run tests, check the launch and show the result.</p>
+        </div>
+        <div class="step">
+          <h3>Delivery</h3>
+          <p>You get the source code, README and guide. Three days of bug fixes are free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <h2>Describe your task in the FunPay chat</h2>
+          <p>I reply within 15 minutes during working hours (10:00–23:00 Kyiv time). If you need ready-made source code, it's delivered automatically right after payment.</p>
+        </div>
+        <a class="btn btn-primary" href="https://funpay.com/users/12035071/" target="_blank" rel="noopener">FunPay profile</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>portel · Telegram bots, parsers and automation · 2026</span>
+    <span class="foot-mono">Payment and chat — via FunPay only</span>
+    <span class="foot-links"><a href="https://funpay.com/users/12035071/" target="_blank" rel="noopener">funpay.com/users/12035071</a> · <a href="https://github.com/portelie" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn');
+  var nav=document.getElementById('nav');
+  if(btn&&nav){
+    btn.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+    nav.addEventListener('click',function(e){
+      if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+    });
+  }
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var img=document.getElementById('shot-img');
+  var cap=document.getElementById('shot-cap');
+  var panel=document.getElementById('shot-panel');
+  function select(tab){
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t===tab?'true':'false');});
+    img.src=tab.dataset.img;
+    img.alt=tab.dataset.caption;
+    cap.textContent=tab.dataset.caption;
+    panel.setAttribute('aria-labelledby',tab.id);
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){select(t);});
+    t.addEventListener('keydown',function(e){
+      var i=tabs.indexOf(t);
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault();
+        var next=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];
+        next.focus();select(next);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
