@@ -293,6 +293,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
 .code-head span{font-family:var(--mono);font-size:12px;color:var(--muted)}
 @media (max-width:520px){.demo-body{padding:20px}.demo-open{left:12px;bottom:12px}}
 </style>
+<link rel="stylesheet" href="../assets/portfolio.css">
 </head>
 <body>
 <a class="skip" href="#main">До вмісту</a>
@@ -334,9 +335,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
           <a class="btn btn-secondary" href="#works">Дивитися роботи</a>
         </div>
         <ul class="hero-facts">
-          <li><span class="dot" aria-hidden="true"></span>9 лотів на FunPay</li>
-          <li>15 тестів у парсері</li>
-          <li>6 тестів у боті-магазині</li>
+          <li><span class="dot" aria-hidden="true"></span><span><span data-count="9">9</span> лотів на FunPay</span></li>
+          <li><span data-count="15">15</span> тестів у парсері</li>
+          <li><span data-count="6">6</span> тестів у боті-магазині</li>
           <li>Працює 24/7 на systemd</li>
         </ul>
       </div>
@@ -347,7 +348,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
             <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="window-title">бот-магазин · демо</span>
           </div>
-          <div class="chat">
+          <div class="chat chat-demo" data-chat-demo>
             <div class="chat-head">
               <span class="chat-avatar" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v10H8l-4 3V7z"/></svg>
@@ -381,18 +382,22 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
             <div><dt>Перевірка</dt><dd>6 тестів пройдено</dd></div>
           </dl>
         </div>
+        <div class="preview-foot">
+          <span class="preview-note">приклад діалогу бота-магазину</span>
+          <button class="btn btn-secondary btn-sm chat-replay" type="button" data-chat-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Повторити демо</button>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="works">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Роботи</h2>
         <p>Готові проєкти, які можна купити або замовити під свою задачу на FunPay.</p>
       </div>
 
-      <article class="work-featured">
+      <article class="work-featured" data-reveal>
         <div>
           <p class="work-meta">01 · готовий продукт і послуга під ключ</p>
           <h3>Telegram-бот-магазин з автовидачею</h3>
@@ -416,8 +421,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
         </div>
       </article>
 
-      <div class="works-list">
-        <article class="work-row">
+      <div class="works-list" data-reveal-group>
+        <article class="work-row" data-reveal>
           <span class="num">02</span>
           <div>
             <h3>Парсер і моніторинг зі звітами в Telegram</h3>
@@ -435,7 +440,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
           </figure>
         </article>
 
-        <article class="work-row">
+        <article class="work-row" data-reveal>
           <span class="num">03</span>
           <div>
             <h3>Автоматизація продавця на FunPay</h3>
@@ -458,7 +463,7 @@ funpay-raise.timer 00/4:10:00
           </div>
         </article>
 
-        <article class="work-row">
+        <article class="work-row" data-reveal>
           <span class="num">04</span>
           <div>
             <h3>Запуск Telegram-бота на VPS 24/7</h3>
@@ -480,48 +485,48 @@ funpay-raise.timer 00/4:10:00
 
   <section id="services">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Послуги</h2>
         <p>Ціни — орієнтир для старту. Точну вартість і термін фіксуємо в чаті FunPay до оплати.</p>
       </div>
-      <div class="price-table">
-        <div class="price-row">
+      <div class="price-table" data-reveal-group>
+        <div class="price-row" data-reveal>
           <h3>Telegram-бот на замовлення</h3>
           <p>Меню та кнопки, команди, прийом заявок, SQLite, адмін-панель, експорт даних, інтеграції з API.</p>
           <span class="term">1–2 дні</span>
           <span class="cost">від 790 ₽<small>19 ₽/шт у лоті</small></span>
         </div>
-        <div class="price-row">
+        <div class="price-row" data-reveal>
           <h3>Бот-магазин з автовидачею</h3>
           <p>Каталог, склад, автовидача, ліцензійні ключі, адмін-панель, статистика, сповіщення про замовлення.</p>
           <span class="term">3–5 днів</span>
           <span class="cost">від 2&nbsp;900 ₽<small>49 ₽/шт у лоті</small></span>
         </div>
-        <div class="price-row">
+        <div class="price-row" data-reveal>
           <h3>Парсер і моніторинг</h3>
           <p>Ціни, наявність, акції та оголошення; звіти в Telegram, запуск за розкладом, сорс та інструкція.</p>
           <span class="term">1–3 дні</span>
           <span class="cost">від 1&nbsp;490 ₽<small>29 ₽/шт у лоті</small></span>
         </div>
-        <div class="price-row">
+        <div class="price-row" data-reveal>
           <h3>Mini App, інтеграції, платежі</h3>
           <p>Telegram WebApp, підключення оплати (Telegram Stars, ЮKassa, СБП), CRM, таблиці, API.</p>
           <span class="term">7–14 днів</span>
           <span class="cost">від 5&nbsp;900 ₽<small>149 ₽/шт у лоті</small></span>
         </div>
-        <div class="price-row">
+        <div class="price-row" data-reveal>
           <h3>Доопрацювання та ремонт бота</h3>
           <p>Виправлення помилок, нові кнопки та розділи, оновлення залежностей, перенесення на інший сервер.</p>
           <span class="term">1–2 дні</span>
           <span class="cost">від 790 ₽<small>39 ₽/шт у лоті</small></span>
         </div>
-        <div class="price-row">
+        <div class="price-row" data-reveal>
           <h3>Запуск бота на VPS 24/7</h3>
           <p>Встановлення та налаштування бота, автозапуск systemd, логи, інструкція з керування.</p>
           <span class="term">1 день</span>
           <span class="cost">від 590 ₽<small>29 ₽/шт у лоті</small></span>
         </div>
-        <div class="price-row">
+        <div class="price-row" data-reveal>
           <h3>Готові сорси</h3>
           <p>Бот-магазин з автовидачею та парсер-моніторинг: код, README, .env.example, ліцензійний ключ, оновлення 3 місяці.</p>
           <span class="term">автовидача</span>
@@ -529,13 +534,76 @@ funpay-raise.timer 00/4:10:00
         </div>
       </div>
       <p class="price-note">У лоті вказана стартова ціна за одну одиницю: підсумкова сума набирається кількістю одиниць під обсяг роботи. Оплата та листування — лише всередині FunPay.</p>
+      <div class="estimate-panel" data-estimate data-reveal
+        data-from="від" data-days-unit="дн." data-currency="₽"
+        data-copy-intro="Вітаю! Потрібен Telegram-бот / автоматизація." data-copy-total="Орієнтир" data-copy-footer="Точну суму та строк підтвердимо в чаті FunPay."
+        data-copied="Скопійовано — вставте в чат FunPay" data-fail="Не вдалося скопіювати — виділіть текст вручну.">
+        <div class="estimate-head">
+          <div>
+            <p class="estimate-kicker">кошторис</p>
+            <h3>Складіть задачу — порахуємо орієнтир</h3>
+          </div>
+          <p class="estimate-sub">Позначте, що потрібно. Це не замовлення: кнопка скопіює готовий опис, щоб надіслати його в чат FunPay.</p>
+        </div>
+        <div class="estimate-grid">
+          <div class="estimate-options" role="group" aria-label="Що потрібно зробити">
+            <label class="est-opt">
+              <input type="checkbox" data-est-item data-label="Telegram-бот на замовлення" data-price="790" data-days-min="1" data-days-max="2" data-price-text="від 790 ₽">
+              <span class="est-box" aria-hidden="true"></span>
+              <span class="est-name">Telegram-бот на замовлення<small>меню, команди, SQLite, адмінка</small></span>
+              <span class="est-cost">від 790 ₽</span>
+            </label>
+            <label class="est-opt">
+              <input type="checkbox" data-est-item data-label="Бот-магазин з автовидачею" data-price="2900" data-days-min="3" data-days-max="5" data-price-text="від 2 900 ₽" checked>
+              <span class="est-box" aria-hidden="true"></span>
+              <span class="est-name">Бот-магазин з автовидачею<small>каталог, склад, ключі, статистика</small></span>
+              <span class="est-cost">від 2 900 ₽</span>
+            </label>
+            <label class="est-opt">
+              <input type="checkbox" data-est-item data-label="Парсер і моніторинг" data-price="1490" data-days-min="1" data-days-max="3" data-price-text="від 1 490 ₽">
+              <span class="est-box" aria-hidden="true"></span>
+              <span class="est-name">Парсер і моніторинг<small>ціни, наявність, звіти в Telegram</small></span>
+              <span class="est-cost">від 1 490 ₽</span>
+            </label>
+            <label class="est-opt">
+              <input type="checkbox" data-est-item data-label="Mini App, інтеграції, платежі" data-price="5900" data-days-min="7" data-days-max="14" data-price-text="від 5 900 ₽">
+              <span class="est-box" aria-hidden="true"></span>
+              <span class="est-name">Mini App, інтеграції, платежі<small>WebApp, оплата, CRM, API</small></span>
+              <span class="est-cost">від 5 900 ₽</span>
+            </label>
+            <label class="est-opt">
+              <input type="checkbox" data-est-item data-label="Доопрацювання та ремонт бота" data-price="790" data-days-min="1" data-days-max="2" data-price-text="від 790 ₽">
+              <span class="est-box" aria-hidden="true"></span>
+              <span class="est-name">Доопрацювання та ремонт бота<small>помилки, нові кнопки, перенесення</small></span>
+              <span class="est-cost">від 790 ₽</span>
+            </label>
+            <label class="est-opt">
+              <input type="checkbox" data-est-item data-label="Запуск бота на VPS 24/7" data-price="590" data-days-min="1" data-days-max="1" data-price-text="від 590 ₽">
+              <span class="est-box" aria-hidden="true"></span>
+              <span class="est-name">Запуск бота на VPS 24/7<small>systemd, логи, інструкція</small></span>
+              <span class="est-cost">від 590 ₽</span>
+            </label>
+          </div>
+          <aside class="estimate-out" aria-live="polite">
+            <p class="estimate-kicker">орієнтир</p>
+            <div class="est-total"><span>Вартість</span><strong data-est-total>від 2 900 ₽</strong></div>
+            <div class="est-total"><span>Строк</span><strong data-est-days>3–5 дн.</strong></div>
+            <p class="est-empty" data-est-empty hidden>Позначте хоча б один пункт.</p>
+            <div class="est-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-est-copy>Скопіювати задачу</button>
+              <button class="btn btn-secondary btn-sm" type="button" data-est-reset>Скинути</button>
+            </div>
+            <p class="est-status" data-est-status role="status" aria-live="polite"></p>
+          </aside>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="about">
     <div class="wrap">
       <div class="about-grid">
-        <div class="id-card" aria-label="Картка розробника">
+        <div class="id-card" aria-label="Картка розробника" data-reveal>
           <div class="id-top">
             <span class="id-mark" aria-hidden="true">PS</span>
             <div>
@@ -550,7 +618,7 @@ funpay-raise.timer 00/4:10:00
             <div><dt>Після здачі</dt><dd>сорси, README, 3 дні правок</dd></div>
           </dl>
         </div>
-        <div>
+        <div data-reveal>
           <p class="work-meta">Про мене</p>
           <h2 class="about-title">Роблю ботів сам — від ТЗ до запуску на сервері</h2>
           <p class="about-text">Мене звати Portel Spasov. Пишу Telegram-ботів та автоматизацію на Python: магазини з автовидачею, парсери та моніторинг, Mini App, доопрацювання і ремонт чужих ботів.</p>
@@ -576,12 +644,12 @@ funpay-raise.timer 00/4:10:00
 
   <section id="examples">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Приклади сайтів</h2>
         <p>Три демо-сайти, які можна відкрити просто зараз, і три невеликі проєкти із сорсами на GitHub.</p>
       </div>
-      <div class="demo-grid">
-        <article class="demo-card demo-featured">
+      <div class="demo-grid" data-reveal-group>
+        <article class="demo-card demo-featured" data-reveal>
           <a class="demo-shot" href="../examples/koji/" target="_blank" rel="noopener" aria-label="Відкрити сайт: KŌJI — вугільна кухня та саке-бар">
             <img src="../assets/demo-koji.jpg" width="1280" height="800" loading="lazy" alt="Головна сторінка сайту KŌJI: великий заголовок і широка фотографія столу зі шампурами біля вугільного гриля">
             <span class="demo-open">Відкрити сайт →</span>
@@ -597,7 +665,7 @@ funpay-raise.timer 00/4:10:00
             </div>
           </div>
         </article>
-        <article class="demo-card">
+        <article class="demo-card" data-reveal>
           <a class="demo-shot" href="../examples/restaurant/" target="_blank" rel="noopener" aria-label="Відкрити сайт: піч — бістро з відкритою кухнею">
             <img src="../assets/demo-restaurant.jpg" width="1280" height="800" loading="lazy" alt="Головна сторінка сайту бістро «піч»: кухонні тікети на сталевій рейці">
             <span class="demo-open">Відкрити сайт →</span>
@@ -613,7 +681,7 @@ funpay-raise.timer 00/4:10:00
             </div>
           </div>
         </article>
-        <article class="demo-card">
+        <article class="demo-card" data-reveal>
           <a class="demo-shot" href="../examples/minecraft/" target="_blank" rel="noopener" aria-label="Відкрити сайт: Oakhaven — Minecraft-сервер">
             <img src="../assets/demo-minecraft.jpg" width="1280" height="800" loading="lazy" alt="Головна сторінка сайту Minecraft-сервера Oakhaven у стилі титульного екрана гри">
             <span class="demo-open">Відкрити сайт →</span>
@@ -634,8 +702,8 @@ funpay-raise.timer 00/4:10:00
         <h3>Код і тести</h3>
         <span>сорси на GitHub</span>
       </div>
-      <div class="example-list">
-        <article class="example-row">
+      <div class="example-list" data-reveal-group>
+        <article class="example-row" data-reveal>
           <div class="example-head">
             <h3>Міні-бот на чистому Python</h3>
             <span class="example-meta">5 тестів · діалог без токена</span>
@@ -645,7 +713,7 @@ funpay-raise.timer 00/4:10:00
             <a href="https://github.com/portelie/portelie.github.io/tree/main/examples/bot-starter" target="_blank" rel="noopener">Сорси на GitHub</a>
           </div>
         </article>
-        <article class="example-row">
+        <article class="example-row" data-reveal>
           <div class="example-head">
             <h3>Міні-монітор цін</h3>
             <span class="example-meta">5 тестів · HTML + JSON</span>
@@ -655,7 +723,7 @@ funpay-raise.timer 00/4:10:00
             <a href="https://github.com/portelie/portelie.github.io/tree/main/examples/price-watch" target="_blank" rel="noopener">Сорси на GitHub</a>
           </div>
         </article>
-        <article class="example-row">
+        <article class="example-row" data-reveal>
           <div class="example-head">
             <h3>Telegram Mini App «Калькулятор замовлення»</h3>
             <span class="example-meta">один HTML-файл</span>
@@ -672,24 +740,24 @@ funpay-raise.timer 00/4:10:00
 
   <section id="process">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Як йде робота</h2>
         <p>Одне коло уточнень, фіксована ціна, код з тестами та інструкцією.</p>
       </div>
-      <div class="steps">
-        <div class="step">
+      <div class="steps" data-reveal-group>
+        <div class="step" data-reveal>
           <h3>Задача</h3>
           <p>Пишете в чат FunPay, що має робити бот або парсер, і надсилаєте приклади.</p>
         </div>
-        <div class="step">
+        <div class="step" data-reveal>
           <h3>Обсяг і ціна</h3>
           <p>Погоджуємо функції, термін і підсумкову суму; вона фіксується до оплати.</p>
         </div>
-        <div class="step">
+        <div class="step" data-reveal>
           <h3>Розробка</h3>
           <p>Пишу код, проганяю тести, перевіряю запуск і показую результат.</p>
         </div>
-        <div class="step">
+        <div class="step" data-reveal>
           <h3>Здача</h3>
           <p>Віддаю сорс, README та інструкцію. Три дні правок з багів — безкоштовно.</p>
         </div>
@@ -699,7 +767,7 @@ funpay-raise.timer 00/4:10:00
 
   <section class="cta" id="contact">
     <div class="wrap">
-      <div class="cta-box">
+      <div class="cta-box" data-reveal>
         <div>
           <h2>Опишіть задачу в чаті FunPay</h2>
           <p>Відповідаю протягом 15 хвилин у робочий час (10:00–23:00 за Києвом). Якщо потрібен готовий сорс — він видається автоматично одразу після оплати.</p>
@@ -718,42 +786,6 @@ funpay-raise.timer 00/4:10:00
   </div>
 </footer>
 
-<script>
-(function(){
-  var btn=document.querySelector('.menu-btn');
-  var nav=document.getElementById('nav');
-  if(btn&&nav){
-    btn.addEventListener('click',function(){
-      var open=nav.classList.toggle('open');
-      btn.setAttribute('aria-expanded',open?'true':'false');
-    });
-    nav.addEventListener('click',function(e){
-      if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
-    });
-  }
-  var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var img=document.getElementById('shot-img');
-  var cap=document.getElementById('shot-cap');
-  var panel=document.getElementById('shot-panel');
-  function select(tab){
-    tabs.forEach(function(t){t.setAttribute('aria-selected',t===tab?'true':'false');});
-    img.src=tab.dataset.img;
-    img.alt=tab.dataset.caption;
-    cap.textContent=tab.dataset.caption;
-    panel.setAttribute('aria-labelledby',tab.id);
-  }
-  tabs.forEach(function(t){
-    t.addEventListener('click',function(){select(t);});
-    t.addEventListener('keydown',function(e){
-      var i=tabs.indexOf(t);
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-        e.preventDefault();
-        var next=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];
-        next.focus();select(next);
-      }
-    });
-  });
-})();
-</script>
+<script src="../assets/portfolio.js"></script>
 </body>
 </html>

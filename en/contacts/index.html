@@ -49,7 +49,7 @@
   <section class="c-hero" id="top">
     <div class="wrap c-hero-grid">
       <div>
-        <p class="eyebrow"><i aria-hidden="true"></i>on call · 10:00–23:00 Kyiv time</p>
+        <p class="eyebrow" data-online data-online-on="on call now · 10:00–23:00 Kyiv time" data-online-off="offline now · back at 10:00 Kyiv time"><i aria-hidden="true"></i><span data-online-status>on call · 10:00–23:00 Kyiv time</span></p>
         <h1>Write to me directly — I answer myself</h1>
         <p class="lead">Telegram for quick questions, FunPay for orders and payment, GitHub for code and examples. On working hours I usually reply within 15 minutes.</p>
         <div class="actions">
@@ -69,7 +69,7 @@
                 <div class="bcard-role">Telegram bot and automation developer</div>
               </div>
             </div>
-            <span class="bcard-tag">online</span>
+            <span class="bcard-tag" data-online-tag data-tag-on="online" data-tag-off="offline">online</span>
           </div>
           <div class="bcard-rows">
             <div class="bcard-row"><span>FunPay</span><strong>funpay.com/users/12035071</strong></div>
@@ -88,11 +88,11 @@
 
   <section class="contacts" id="contacts">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>All contacts</h2>
         <p>Pick the channel that suits you — or copy a value with one button.</p>
       </div>
-      <div class="tiles">
+      <div class="tiles" data-reveal>
         <article class="tile dark">
           <div class="tile-top">
             <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></span>
@@ -138,12 +138,12 @@
 
   <section class="template" id="message">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>What to write in your first message</h2>
         <p>To skip the back-and-forth, copy the template and fill in three lines.</p>
       </div>
       <div class="template-grid">
-        <div class="msg-card">
+        <div class="msg-card" data-reveal>
           <div class="msg-bar">
             <span>message template</span>
             <span class="msg-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -160,7 +160,7 @@ Examples or references: links, if you have any</pre>
             <span>or just write in your own words</span>
           </div>
         </div>
-        <div>
+        <div data-reveal>
           <ol class="steps">
             <li><div><h3>Describe the task</h3><p>Message me on Telegram or FunPay with what the bot should do and a few examples.</p></div></li>
             <li><div><h3>Scope and price</h3><p>We agree on features, deadline and the final sum; it is fixed before payment.</p></div></li>
@@ -174,7 +174,7 @@ Examples or references: links, if you have any</pre>
 
   <section class="cta" id="lots">
     <div class="wrap">
-      <div class="cta-box">
+      <div class="cta-box" data-reveal>
         <div>
           <h2>Prefer not to chat?</h2>
           <p>Ready-made source code with auto-delivery and tests is in the FunPay profile: a shop bot and a price parser.</p>

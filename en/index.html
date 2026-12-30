@@ -293,6 +293,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
 .code-head span{font-family:var(--mono);font-size:12px;color:var(--muted)}
 @media (max-width:520px){.demo-body{padding:20px}.demo-open{left:12px;bottom:12px}}
 </style>
+<link rel="stylesheet" href="../assets/portfolio.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -334,9 +335,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
           <a class="btn btn-secondary" href="#works">See the work</a>
         </div>
         <ul class="hero-facts">
-          <li><span class="dot" aria-hidden="true"></span>9 lots on FunPay</li>
-          <li>15 tests in the parser</li>
-          <li>6 tests in the shop bot</li>
+          <li><span class="dot" aria-hidden="true"></span><span><span data-count="9">9</span> lots on FunPay</span></li>
+          <li><span data-count="15">15</span> tests in the parser</li>
+          <li><span data-count="6">6</span> tests in the shop bot</li>
           <li>Runs 24/7 on systemd</li>
         </ul>
       </div>
@@ -347,7 +348,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
             <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="window-title">shop bot · demo</span>
           </div>
-          <div class="chat">
+          <div class="chat chat-demo" data-chat-demo>
             <div class="chat-head">
               <span class="chat-avatar" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v10H8l-4 3V7z"/></svg>
@@ -381,18 +382,22 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
             <div><dt>Checks</dt><dd>6 tests passing</dd></div>
           </dl>
         </div>
+        <div class="preview-foot">
+          <span class="preview-note">shop bot dialogue sample</span>
+          <button class="btn btn-secondary btn-sm chat-replay" type="button" data-chat-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Replay demo</button>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="works">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Works</h2>
         <p>Ready-made projects you can buy or order for your own task on FunPay.</p>
       </div>
 
-      <article class="work-featured">
+      <article class="work-featured" data-reveal>
         <div>
           <p class="work-meta">01 · ready product and turnkey service</p>
           <h3>Auto-delivery Telegram shop bot</h3>
@@ -416,8 +421,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
         </div>
       </article>
 
-      <div class="works-list">
-        <article class="work-row">
+      <div class="works-list" data-reveal-group>
+        <article class="work-row" data-reveal>
           <span class="num">02</span>
           <div>
             <h3>Parser and monitoring with Telegram reports</h3>
@@ -435,7 +440,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
           </figure>
         </article>
 
-        <article class="work-row">
+        <article class="work-row" data-reveal>
           <span class="num">03</span>
           <div>
             <h3>Seller automation on FunPay</h3>
@@ -458,7 +463,7 @@ funpay-raise.timer 00/4:10:00
           </div>
         </article>
 
-        <article class="work-row">
+        <article class="work-row" data-reveal>
           <span class="num">04</span>
           <div>
             <h3>Running a Telegram bot on a VPS 24/7</h3>
@@ -480,48 +485,48 @@ funpay-raise.timer 00/4:10:00
 
   <section id="services">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Services</h2>
         <p>Prices are a starting point. We agree on the exact scope, price and deadline in the FunPay chat before payment.</p>
       </div>
-      <div class="price-table">
-        <div class="price-row">
+      <div class="price-table" data-reveal-group>
+        <div class="price-row" data-reveal>
           <h3>Custom Telegram bot</h3>
           <p>Menus and buttons, commands, requests, SQLite, admin panel, data export, API integrations.</p>
           <span class="term">1–2 days</span>
           <span class="cost">from 790 ₽<small>19 ₽/unit in the lot</small></span>
         </div>
-        <div class="price-row">
+        <div class="price-row" data-reveal>
           <h3>Auto-delivery shop bot</h3>
           <p>Catalog, stock, auto-delivery, license keys, admin panel, stats, order notifications.</p>
           <span class="term">3–5 days</span>
           <span class="cost">from 2 900 ₽<small>49 ₽/unit in the lot</small></span>
         </div>
-        <div class="price-row">
+        <div class="price-row" data-reveal>
           <h3>Parser and monitoring</h3>
           <p>Prices, availability, promos and listings; Telegram reports, scheduled runs, source code and guide.</p>
           <span class="term">1–3 days</span>
           <span class="cost">from 1 490 ₽<small>29 ₽/unit in the lot</small></span>
         </div>
-        <div class="price-row">
+        <div class="price-row" data-reveal>
           <h3>Mini App, integrations, payments</h3>
           <p>Telegram WebApp, payment setup (Telegram Stars, YooKassa, SBP), CRM, spreadsheets, APIs.</p>
           <span class="term">7–14 days</span>
           <span class="cost">from 5 900 ₽<small>149 ₽/unit in the lot</small></span>
         </div>
-        <div class="price-row">
+        <div class="price-row" data-reveal>
           <h3>Bot fixes and improvements</h3>
           <p>Bug fixes, new buttons and sections, dependency updates, moving to another server.</p>
           <span class="term">1–2 days</span>
           <span class="cost">from 790 ₽<small>39 ₽/unit in the lot</small></span>
         </div>
-        <div class="price-row">
+        <div class="price-row" data-reveal>
           <h3>Deploying a bot on a VPS 24/7</h3>
           <p>Installing and configuring the bot, systemd autostart, logs, management guide.</p>
           <span class="term">1 day</span>
           <span class="cost">from 590 ₽<small>29 ₽/unit in the lot</small></span>
         </div>
-        <div class="price-row">
+        <div class="price-row" data-reveal>
           <h3>Ready-made source code</h3>
           <p>Auto-delivery shop bot and parser-monitoring: code, README, .env.example, license key, 3 months of updates.</p>
           <span class="term">auto-delivery</span>
@@ -529,13 +534,76 @@ funpay-raise.timer 00/4:10:00
         </div>
       </div>
       <p class="price-note">The lot price is a starting price per unit: the final amount is set by the number of units for the scope of work. Payment and chat stay inside FunPay.</p>
+      <div class="estimate-panel" data-estimate data-reveal
+        data-from="from" data-days-unit="days" data-currency="₽"
+        data-copy-intro="Hello! I need a Telegram bot / automation." data-copy-total="Ballpark" data-copy-footer="We confirm the exact price and timeline in the FunPay chat."
+        data-copied="Copied — paste it into the FunPay chat" data-fail="Copy failed — select the text manually.">
+        <div class="estimate-head">
+          <div>
+            <p class="estimate-kicker">estimate</p>
+            <h3>Build your task — see a ballpark</h3>
+          </div>
+          <p class="estimate-sub">Tick what you need. This is not an order: the button copies a ready description to send in the FunPay chat.</p>
+        </div>
+        <div class="estimate-grid">
+          <div class="estimate-options" role="group" aria-label="What do you need">
+            <label class="est-opt">
+              <input type="checkbox" data-est-item data-label="Custom Telegram bot" data-price="790" data-days-min="1" data-days-max="2" data-price-text="from 790 ₽">
+              <span class="est-box" aria-hidden="true"></span>
+              <span class="est-name">Custom Telegram bot<small>menus, commands, SQLite, admin</small></span>
+              <span class="est-cost">from 790 ₽</span>
+            </label>
+            <label class="est-opt">
+              <input type="checkbox" data-est-item data-label="Auto-delivery shop bot" data-price="2900" data-days-min="3" data-days-max="5" data-price-text="from 2 900 ₽" checked>
+              <span class="est-box" aria-hidden="true"></span>
+              <span class="est-name">Auto-delivery shop bot<small>catalog, stock, keys, stats</small></span>
+              <span class="est-cost">from 2 900 ₽</span>
+            </label>
+            <label class="est-opt">
+              <input type="checkbox" data-est-item data-label="Parser and monitoring" data-price="1490" data-days-min="1" data-days-max="3" data-price-text="from 1 490 ₽">
+              <span class="est-box" aria-hidden="true"></span>
+              <span class="est-name">Parser and monitoring<small>prices, availability, Telegram reports</small></span>
+              <span class="est-cost">from 1 490 ₽</span>
+            </label>
+            <label class="est-opt">
+              <input type="checkbox" data-est-item data-label="Mini App, integrations, payments" data-price="5900" data-days-min="7" data-days-max="14" data-price-text="from 5 900 ₽">
+              <span class="est-box" aria-hidden="true"></span>
+              <span class="est-name">Mini App, integrations, payments<small>WebApp, payments, CRM, API</small></span>
+              <span class="est-cost">from 5 900 ₽</span>
+            </label>
+            <label class="est-opt">
+              <input type="checkbox" data-est-item data-label="Bot fixes and improvements" data-price="790" data-days-min="1" data-days-max="2" data-price-text="from 790 ₽">
+              <span class="est-box" aria-hidden="true"></span>
+              <span class="est-name">Bot fixes and improvements<small>bugs, new buttons, migration</small></span>
+              <span class="est-cost">from 790 ₽</span>
+            </label>
+            <label class="est-opt">
+              <input type="checkbox" data-est-item data-label="Deploying a bot on a VPS 24/7" data-price="590" data-days-min="1" data-days-max="1" data-price-text="from 590 ₽">
+              <span class="est-box" aria-hidden="true"></span>
+              <span class="est-name">Deploying a bot on a VPS 24/7<small>systemd, logs, guide</small></span>
+              <span class="est-cost">from 590 ₽</span>
+            </label>
+          </div>
+          <aside class="estimate-out" aria-live="polite">
+            <p class="estimate-kicker">ballpark</p>
+            <div class="est-total"><span>Cost</span><strong data-est-total>from 2 900 ₽</strong></div>
+            <div class="est-total"><span>Timeline</span><strong data-est-days>3–5 days</strong></div>
+            <p class="est-empty" data-est-empty hidden>Tick at least one item.</p>
+            <div class="est-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-est-copy>Copy the task</button>
+              <button class="btn btn-secondary btn-sm" type="button" data-est-reset>Reset</button>
+            </div>
+            <p class="est-status" data-est-status role="status" aria-live="polite"></p>
+          </aside>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="about">
     <div class="wrap">
       <div class="about-grid">
-        <div class="id-card" aria-label="Developer card">
+        <div class="id-card" aria-label="Developer card" data-reveal>
           <div class="id-top">
             <span class="id-mark" aria-hidden="true">PS</span>
             <div>
@@ -550,7 +618,7 @@ funpay-raise.timer 00/4:10:00
             <div><dt>After delivery</dt><dd>source code, README, 3 days of fixes</dd></div>
           </dl>
         </div>
-        <div>
+        <div data-reveal>
           <p class="work-meta">About me</p>
           <h2 class="about-title">I build bots myself — from brief to server launch</h2>
           <p class="about-text">My name is Portel Spasov. I write Telegram bots and automation in Python: auto-delivery shops, parsers and monitoring, Mini Apps, fixing and improving existing bots.</p>
@@ -576,12 +644,12 @@ funpay-raise.timer 00/4:10:00
 
   <section id="examples">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Site examples</h2>
         <p>Three demo sites you can open right now, and three small projects with source on GitHub.</p>
       </div>
-      <div class="demo-grid">
-        <article class="demo-card demo-featured">
+      <div class="demo-grid" data-reveal-group>
+        <article class="demo-card demo-featured" data-reveal>
           <a class="demo-shot" href="../examples/koji/" target="_blank" rel="noopener" aria-label="Open site: KŌJI — charcoal kitchen and sake bar">
             <img src="../assets/demo-koji.jpg" width="1280" height="800" loading="lazy" alt="KŌJI home page: large headline above a wide photo of a table of skewers beside the charcoal grill">
             <span class="demo-open">Open site →</span>
@@ -597,7 +665,7 @@ funpay-raise.timer 00/4:10:00
             </div>
           </div>
         </article>
-        <article class="demo-card">
+        <article class="demo-card" data-reveal>
           <a class="demo-shot" href="../examples/restaurant/" target="_blank" rel="noopener" aria-label="Open site: піч — bistro with an open kitchen">
             <img src="../assets/demo-restaurant.jpg" width="1280" height="800" loading="lazy" alt="піч bistro home page: kitchen tickets hanging on a steel rail">
             <span class="demo-open">Open site →</span>
@@ -613,7 +681,7 @@ funpay-raise.timer 00/4:10:00
             </div>
           </div>
         </article>
-        <article class="demo-card">
+        <article class="demo-card" data-reveal>
           <a class="demo-shot" href="../examples/minecraft/" target="_blank" rel="noopener" aria-label="Open site: Oakhaven — Minecraft server">
             <img src="../assets/demo-minecraft.jpg" width="1280" height="800" loading="lazy" alt="Oakhaven Minecraft server home page in the style of the game's title screen">
             <span class="demo-open">Open site →</span>
@@ -634,8 +702,8 @@ funpay-raise.timer 00/4:10:00
         <h3>Code and tests</h3>
         <span>source on GitHub</span>
       </div>
-      <div class="example-list">
-        <article class="example-row">
+      <div class="example-list" data-reveal-group>
+        <article class="example-row" data-reveal>
           <div class="example-head">
             <h3>Minimal bot on pure Python</h3>
             <span class="example-meta">5 tests · dialogue without a token</span>
@@ -645,7 +713,7 @@ funpay-raise.timer 00/4:10:00
             <a href="https://github.com/portelie/portelie.github.io/tree/main/examples/bot-starter" target="_blank" rel="noopener">Source on GitHub</a>
           </div>
         </article>
-        <article class="example-row">
+        <article class="example-row" data-reveal>
           <div class="example-head">
             <h3>Mini price monitor</h3>
             <span class="example-meta">5 tests · HTML + JSON</span>
@@ -655,7 +723,7 @@ funpay-raise.timer 00/4:10:00
             <a href="https://github.com/portelie/portelie.github.io/tree/main/examples/price-watch" target="_blank" rel="noopener">Source on GitHub</a>
           </div>
         </article>
-        <article class="example-row">
+        <article class="example-row" data-reveal>
           <div class="example-head">
             <h3>Telegram Mini App order calculator</h3>
             <span class="example-meta">single HTML file</span>
@@ -672,24 +740,24 @@ funpay-raise.timer 00/4:10:00
 
   <section id="process">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>How the work goes</h2>
         <p>One round of questions, a fixed price, tested code and a guide.</p>
       </div>
-      <div class="steps">
-        <div class="step">
+      <div class="steps" data-reveal-group>
+        <div class="step" data-reveal>
           <h3>Your task</h3>
           <p>Message me on FunPay with what the bot or parser should do and share examples.</p>
         </div>
-        <div class="step">
+        <div class="step" data-reveal>
           <h3>Scope and price</h3>
           <p>We agree on features, deadline and final amount; it's fixed before payment.</p>
         </div>
-        <div class="step">
+        <div class="step" data-reveal>
           <h3>Build</h3>
           <p>I write the code, run tests, check the launch and show the result.</p>
         </div>
-        <div class="step">
+        <div class="step" data-reveal>
           <h3>Delivery</h3>
           <p>You get the source code, README and guide. Three days of bug fixes are free.</p>
         </div>
@@ -699,7 +767,7 @@ funpay-raise.timer 00/4:10:00
 
   <section class="cta" id="contact">
     <div class="wrap">
-      <div class="cta-box">
+      <div class="cta-box" data-reveal>
         <div>
           <h2>Describe your task in the FunPay chat</h2>
           <p>I reply within 15 minutes during working hours (10:00–23:00 Kyiv time). If you need ready-made source code, it's delivered automatically right after payment.</p>
@@ -718,42 +786,6 @@ funpay-raise.timer 00/4:10:00
   </div>
 </footer>
 
-<script>
-(function(){
-  var btn=document.querySelector('.menu-btn');
-  var nav=document.getElementById('nav');
-  if(btn&&nav){
-    btn.addEventListener('click',function(){
-      var open=nav.classList.toggle('open');
-      btn.setAttribute('aria-expanded',open?'true':'false');
-    });
-    nav.addEventListener('click',function(e){
-      if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
-    });
-  }
-  var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var img=document.getElementById('shot-img');
-  var cap=document.getElementById('shot-cap');
-  var panel=document.getElementById('shot-panel');
-  function select(tab){
-    tabs.forEach(function(t){t.setAttribute('aria-selected',t===tab?'true':'false');});
-    img.src=tab.dataset.img;
-    img.alt=tab.dataset.caption;
-    cap.textContent=tab.dataset.caption;
-    panel.setAttribute('aria-labelledby',tab.id);
-  }
-  tabs.forEach(function(t){
-    t.addEventListener('click',function(){select(t);});
-    t.addEventListener('keydown',function(e){
-      var i=tabs.indexOf(t);
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-        e.preventDefault();
-        var next=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];
-        next.focus();select(next);
-      }
-    });
-  });
-})();
-</script>
+<script src="../assets/portfolio.js"></script>
 </body>
 </html>
