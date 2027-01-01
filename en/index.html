@@ -73,6 +73,8 @@ img{display:block;max-width:100%}
 .nav a.nav-link:hover{color:var(--ink)}
 .nav a.nav-link.lang{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line-strong);border-radius:6px;padding:5px 9px;line-height:1}
 .nav a.nav-link.lang:hover{border-color:var(--ink-2)}
+.nav a.nav-link.contact{color:var(--blueprint);background:var(--blueprint-soft);border:1px solid var(--blueprint);border-radius:8px;padding:5px 12px;line-height:1;font-weight:500}
+.nav a.nav-link.contact:hover{background:var(--blueprint);color:#fff}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   height:44px;padding:0 20px;border-radius:var(--radius-m);
@@ -97,6 +99,7 @@ img{display:block;max-width:100%}
   .nav .btn{margin-top:12px}
   .langs{padding:12px 0;border-bottom:1px solid var(--line)}
   .nav .langs a.nav-link{padding:5px 10px;border-bottom:0;font-size:12.5px}
+  .nav a.nav-link.contact{align-self:flex-start;margin-top:6px;padding:9px 14px}
 }
 
 /* Hero */
@@ -312,7 +315,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
       <a class="nav-link" href="#services">Services</a>
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#process">Process</a>
-      <a class="nav-link" href="contacts/">Contacts</a>
+      <a class="nav-link contact" href="contacts/">Contacts</a>
       <span class="langs">
         <a class="nav-link lang" href="../" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
         <a class="nav-link lang active" href="./" hreflang="en" lang="en" aria-label="English version" aria-current="page">EN</a>
@@ -366,11 +369,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
               </span>
             </div>
             <div class="msg bot">Available items:
-1. 30-day key — 490 ₽
-2. 90-day key — 1 190 ₽
-              <span class="kbd-row"><span class="kbd-btn primary">Buy — 490 ₽</span></span>
+1. 30-day key — $6
+2. 90-day key — $15
+              <span class="kbd-row"><span class="kbd-btn primary">Buy — $6</span></span>
             </div>
-            <div class="msg user">Buy — 490 ₽</div>
+            <div class="msg user">Buy — $6</div>
             <div class="msg bot">Payment received. Your item:
               <span class="mono">KEY-7F3A-92C1-4D08</span>
             </div>
@@ -406,7 +409,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
             <div><dt>Stack</dt><dd>Python 3.10+, python-telegram-bot 22.x, SQLite</dd></div>
             <div><dt>What's inside</dt><dd>catalog, stock, orders, license keys, stats, README</dd></div>
             <div><dt>Checks</dt><dd>6 pytest tests: purchase, double payment, cancel, stock, stats, license</dd></div>
-            <div><dt>Where to get</dt><dd>FunPay lot — source code 490 ₽, turnkey build from 2 900 ₽</dd></div>
+            <div><dt>Where to get</dt><dd>FunPay lot — source code $6, turnkey build from $36</dd></div>
           </dl>
         </div>
         <div>
@@ -432,7 +435,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
               <li>SQLite</li>
               <li>HTML / JSON / regex</li>
               <li>15 tests</li>
-              <li>source 690 ₽</li>
+              <li>source $9</li>
             </ul>
           </div>
           <figure class="work-thumb">
@@ -472,7 +475,7 @@ funpay-raise.timer 00/4:10:00
               <li>Linux</li>
               <li>systemd</li>
               <li>Docker</li>
-              <li>from 590 ₽</li>
+              <li>from $7</li>
             </ul>
           </div>
           <figure class="work-thumb">
@@ -494,48 +497,48 @@ funpay-raise.timer 00/4:10:00
           <h3>Custom Telegram bot</h3>
           <p>Menus and buttons, commands, requests, SQLite, admin panel, data export, API integrations.</p>
           <span class="term">1–2 days</span>
-          <span class="cost">from 790 ₽<small>19 ₽/unit in the lot</small></span>
+          <span class="cost">from $10<small>$0.25/unit in the lot</small></span>
         </div>
         <div class="price-row" data-reveal>
           <h3>Auto-delivery shop bot</h3>
           <p>Catalog, stock, auto-delivery, license keys, admin panel, stats, order notifications.</p>
           <span class="term">3–5 days</span>
-          <span class="cost">from 2 900 ₽<small>49 ₽/unit in the lot</small></span>
+          <span class="cost">from $36<small>$0.60/unit in the lot</small></span>
         </div>
         <div class="price-row" data-reveal>
           <h3>Parser and monitoring</h3>
           <p>Prices, availability, promos and listings; Telegram reports, scheduled runs, source code and guide.</p>
           <span class="term">1–3 days</span>
-          <span class="cost">from 1 490 ₽<small>29 ₽/unit in the lot</small></span>
+          <span class="cost">from $19<small>$0.35/unit in the lot</small></span>
         </div>
         <div class="price-row" data-reveal>
           <h3>Mini App, integrations, payments</h3>
           <p>Telegram WebApp, payment setup (Telegram Stars, YooKassa, SBP), CRM, spreadsheets, APIs.</p>
           <span class="term">7–14 days</span>
-          <span class="cost">from 5 900 ₽<small>149 ₽/unit in the lot</small></span>
+          <span class="cost">from $75<small>$1.90/unit in the lot</small></span>
         </div>
         <div class="price-row" data-reveal>
           <h3>Bot fixes and improvements</h3>
           <p>Bug fixes, new buttons and sections, dependency updates, moving to another server.</p>
           <span class="term">1–2 days</span>
-          <span class="cost">from 790 ₽<small>39 ₽/unit in the lot</small></span>
+          <span class="cost">from $10<small>$0.50/unit in the lot</small></span>
         </div>
         <div class="price-row" data-reveal>
           <h3>Deploying a bot on a VPS 24/7</h3>
           <p>Installing and configuring the bot, systemd autostart, logs, management guide.</p>
           <span class="term">1 day</span>
-          <span class="cost">from 590 ₽<small>29 ₽/unit in the lot</small></span>
+          <span class="cost">from $7<small>$0.35/unit in the lot</small></span>
         </div>
         <div class="price-row" data-reveal>
           <h3>Ready-made source code</h3>
           <p>Auto-delivery shop bot and parser-monitoring: code, README, .env.example, license key, 3 months of updates.</p>
           <span class="term">auto-delivery</span>
-          <span class="cost">490 / 690 ₽<small>FunPay lots</small></span>
+          <span class="cost">$6 / $9<small>FunPay lots</small></span>
         </div>
       </div>
-      <p class="price-note">The lot price is a starting price per unit: the final amount is set by the number of units for the scope of work. Payment and chat stay inside FunPay.</p>
+      <p class="price-note">The lot price is a starting price per unit: the final amount is set by the number of units for the scope of work. FunPay lots are priced in rubles, so the dollar amounts here are approximate and follow the rate on the payment day. Payment and chat stay inside FunPay.</p>
       <div class="estimate-panel" data-estimate data-reveal
-        data-from="from" data-days-unit="days" data-currency="₽"
+        data-from="from" data-days-unit="days" data-currency="$"
         data-copy-intro="Hello! I need a Telegram bot / automation." data-copy-total="Ballpark" data-copy-footer="We confirm the exact price and timeline in the FunPay chat."
         data-copied="Copied — paste it into the FunPay chat" data-fail="Copy failed — select the text manually.">
         <div class="estimate-head">
@@ -548,45 +551,45 @@ funpay-raise.timer 00/4:10:00
         <div class="estimate-grid">
           <div class="estimate-options" role="group" aria-label="What do you need">
             <label class="est-opt">
-              <input type="checkbox" data-est-item data-label="Custom Telegram bot" data-price="790" data-days-min="1" data-days-max="2" data-price-text="from 790 ₽">
+              <input type="checkbox" data-est-item data-label="Custom Telegram bot" data-price="10" data-days-min="1" data-days-max="2" data-price-text="from $10">
               <span class="est-box" aria-hidden="true"></span>
               <span class="est-name">Custom Telegram bot<small>menus, commands, SQLite, admin</small></span>
-              <span class="est-cost">from 790 ₽</span>
+              <span class="est-cost">from $10</span>
             </label>
             <label class="est-opt">
-              <input type="checkbox" data-est-item data-label="Auto-delivery shop bot" data-price="2900" data-days-min="3" data-days-max="5" data-price-text="from 2 900 ₽" checked>
+              <input type="checkbox" data-est-item data-label="Auto-delivery shop bot" data-price="36" data-days-min="3" data-days-max="5" data-price-text="from $36" checked>
               <span class="est-box" aria-hidden="true"></span>
               <span class="est-name">Auto-delivery shop bot<small>catalog, stock, keys, stats</small></span>
-              <span class="est-cost">from 2 900 ₽</span>
+              <span class="est-cost">from $36</span>
             </label>
             <label class="est-opt">
-              <input type="checkbox" data-est-item data-label="Parser and monitoring" data-price="1490" data-days-min="1" data-days-max="3" data-price-text="from 1 490 ₽">
+              <input type="checkbox" data-est-item data-label="Parser and monitoring" data-price="19" data-days-min="1" data-days-max="3" data-price-text="from $19">
               <span class="est-box" aria-hidden="true"></span>
               <span class="est-name">Parser and monitoring<small>prices, availability, Telegram reports</small></span>
-              <span class="est-cost">from 1 490 ₽</span>
+              <span class="est-cost">from $19</span>
             </label>
             <label class="est-opt">
-              <input type="checkbox" data-est-item data-label="Mini App, integrations, payments" data-price="5900" data-days-min="7" data-days-max="14" data-price-text="from 5 900 ₽">
+              <input type="checkbox" data-est-item data-label="Mini App, integrations, payments" data-price="75" data-days-min="7" data-days-max="14" data-price-text="from $75">
               <span class="est-box" aria-hidden="true"></span>
               <span class="est-name">Mini App, integrations, payments<small>WebApp, payments, CRM, API</small></span>
-              <span class="est-cost">from 5 900 ₽</span>
+              <span class="est-cost">from $75</span>
             </label>
             <label class="est-opt">
-              <input type="checkbox" data-est-item data-label="Bot fixes and improvements" data-price="790" data-days-min="1" data-days-max="2" data-price-text="from 790 ₽">
+              <input type="checkbox" data-est-item data-label="Bot fixes and improvements" data-price="10" data-days-min="1" data-days-max="2" data-price-text="from $10">
               <span class="est-box" aria-hidden="true"></span>
               <span class="est-name">Bot fixes and improvements<small>bugs, new buttons, migration</small></span>
-              <span class="est-cost">from 790 ₽</span>
+              <span class="est-cost">from $10</span>
             </label>
             <label class="est-opt">
-              <input type="checkbox" data-est-item data-label="Deploying a bot on a VPS 24/7" data-price="590" data-days-min="1" data-days-max="1" data-price-text="from 590 ₽">
+              <input type="checkbox" data-est-item data-label="Deploying a bot on a VPS 24/7" data-price="7" data-days-min="1" data-days-max="1" data-price-text="from $7">
               <span class="est-box" aria-hidden="true"></span>
               <span class="est-name">Deploying a bot on a VPS 24/7<small>systemd, logs, guide</small></span>
-              <span class="est-cost">from 590 ₽</span>
+              <span class="est-cost">from $7</span>
             </label>
           </div>
           <aside class="estimate-out" aria-live="polite">
             <p class="estimate-kicker">ballpark</p>
-            <div class="est-total"><span>Cost</span><strong data-est-total>from 2 900 ₽</strong></div>
+            <div class="est-total"><span>Cost</span><strong data-est-total>from $36</strong></div>
             <div class="est-total"><span>Timeline</span><strong data-est-days>3–5 days</strong></div>
             <p class="est-empty" data-est-empty hidden>Tick at least one item.</p>
             <div class="est-actions">

@@ -73,6 +73,8 @@ img{display:block;max-width:100%}
 .nav a.nav-link:hover{color:var(--ink)}
 .nav a.nav-link.lang{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line-strong);border-radius:6px;padding:5px 9px;line-height:1}
 .nav a.nav-link.lang:hover{border-color:var(--ink-2)}
+.nav a.nav-link.contact{color:var(--blueprint);background:var(--blueprint-soft);border:1px solid var(--blueprint);border-radius:8px;padding:5px 12px;line-height:1;font-weight:500}
+.nav a.nav-link.contact:hover{background:var(--blueprint);color:#fff}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   height:44px;padding:0 20px;border-radius:var(--radius-m);
@@ -96,6 +98,7 @@ img{display:block;max-width:100%}
   .nav .btn{margin-top:12px}
   .langs{padding:12px 0;border-bottom:1px solid var(--line)}
   .nav .langs a.nav-link{padding:5px 10px;border-bottom:0;font-size:12.5px}
+  .nav a.nav-link.contact{align-self:flex-start;margin-top:6px;padding:9px 14px}
 }
 
 /* Hero */
@@ -312,7 +315,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
       <a class="nav-link" href="#services">Услуги</a>
       <a class="nav-link" href="#about">Обо мне</a>
       <a class="nav-link" href="#process">Процесс</a>
-      <a class="nav-link" href="contacts/">Контакты</a>
+      <a class="nav-link contact" href="contacts/">Контакты</a>
       <span class="langs">
         <a class="nav-link lang active" href="./" hreflang="ru" lang="ru" aria-label="Русская версия" aria-current="page">RU</a>
         <a class="nav-link lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>

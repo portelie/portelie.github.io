@@ -73,6 +73,8 @@ img{display:block;max-width:100%}
 .nav a.nav-link:hover{color:var(--ink)}
 .nav a.nav-link.lang{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line-strong);border-radius:6px;padding:5px 9px;line-height:1}
 .nav a.nav-link.lang:hover{border-color:var(--ink-2)}
+.nav a.nav-link.contact{color:var(--blueprint);background:var(--blueprint-soft);border:1px solid var(--blueprint);border-radius:8px;padding:5px 12px;line-height:1;font-weight:500}
+.nav a.nav-link.contact:hover{background:var(--blueprint);color:#fff}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   height:44px;padding:0 20px;border-radius:var(--radius-m);
@@ -96,6 +98,7 @@ img{display:block;max-width:100%}
   .nav .btn{margin-top:12px}
   .langs{padding:12px 0;border-bottom:1px solid var(--line)}
   .nav .langs a.nav-link{padding:5px 10px;border-bottom:0;font-size:12.5px}
+  .nav a.nav-link.contact{align-self:flex-start;margin-top:6px;padding:9px 14px}
 }
 
 /* Hero */
@@ -312,7 +315,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
       <a class="nav-link" href="#services">Послуги</a>
       <a class="nav-link" href="#about">Про мене</a>
       <a class="nav-link" href="#process">Процес</a>
-      <a class="nav-link" href="contacts/">Контакти</a>
+      <a class="nav-link contact" href="contacts/">Контакти</a>
       <span class="langs">
         <a class="nav-link lang" href="../" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
         <a class="nav-link lang" href="../en/" hreflang="en" lang="en" aria-label="English version">EN</a>
@@ -366,11 +369,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
               </span>
             </div>
             <div class="msg bot">Доступні товари:
-1. Ключ на 30 днів — 490 ₽
-2. Ключ на 90 днів — 1 190 ₽
-              <span class="kbd-row"><span class="kbd-btn primary">Купити — 490 ₽</span></span>
+1. Ключ на 30 днів — 250 ₴
+2. Ключ на 90 днів — 600 ₴
+              <span class="kbd-row"><span class="kbd-btn primary">Купити — 250 ₴</span></span>
             </div>
-            <div class="msg user">Купити — 490 ₽</div>
+            <div class="msg user">Купити — 250 ₴</div>
             <div class="msg bot">Оплату отримано. Ваш товар:
               <span class="mono">KEY-7F3A-92C1-4D08</span>
             </div>
@@ -406,7 +409,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
             <div><dt>Стек</dt><dd>Python 3.10+, python-telegram-bot 22.x, SQLite</dd></div>
             <div><dt>Що всередині</dt><dd>каталог, склад, замовлення, ліцензійні ключі, статистика, README</dd></div>
             <div><dt>Перевірка</dt><dd>6 тестів pytest: купівля, повторна оплата, скасування, склад, статистика, ліцензія</dd></div>
-            <div><dt>Де взяти</dt><dd>лот на FunPay — сорс 490 ₽, розробка під ключ від 2&nbsp;900 ₽</dd></div>
+            <div><dt>Де взяти</dt><dd>лот на FunPay — сорс 250 ₴, розробка під ключ від 1&nbsp;500&nbsp;₴</dd></div>
           </dl>
         </div>
         <div>
@@ -432,7 +435,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
               <li>SQLite</li>
               <li>HTML / JSON / regex</li>
               <li>15 тестів</li>
-              <li>сорс 690 ₽</li>
+              <li>сорс 350 ₴</li>
             </ul>
           </div>
           <figure class="work-thumb">
@@ -472,7 +475,7 @@ funpay-raise.timer 00/4:10:00
               <li>Linux</li>
               <li>systemd</li>
               <li>Docker</li>
-              <li>від 590 ₽</li>
+              <li>від 300 ₴</li>
             </ul>
           </div>
           <figure class="work-thumb">
@@ -494,48 +497,48 @@ funpay-raise.timer 00/4:10:00
           <h3>Telegram-бот на замовлення</h3>
           <p>Меню та кнопки, команди, прийом заявок, SQLite, адмін-панель, експорт даних, інтеграції з API.</p>
           <span class="term">1–2 дні</span>
-          <span class="cost">від 790 ₽<small>19 ₽/шт у лоті</small></span>
+          <span class="cost">від 400 ₴<small>10 ₴/шт у лоті</small></span>
         </div>
         <div class="price-row" data-reveal>
           <h3>Бот-магазин з автовидачею</h3>
           <p>Каталог, склад, автовидача, ліцензійні ключі, адмін-панель, статистика, сповіщення про замовлення.</p>
           <span class="term">3–5 днів</span>
-          <span class="cost">від 2&nbsp;900 ₽<small>49 ₽/шт у лоті</small></span>
+          <span class="cost">від 1&nbsp;500&nbsp;₴<small>25 ₴/шт у лоті</small></span>
         </div>
         <div class="price-row" data-reveal>
           <h3>Парсер і моніторинг</h3>
           <p>Ціни, наявність, акції та оголошення; звіти в Telegram, запуск за розкладом, сорс та інструкція.</p>
           <span class="term">1–3 дні</span>
-          <span class="cost">від 1&nbsp;490 ₽<small>29 ₽/шт у лоті</small></span>
+          <span class="cost">від 750&nbsp;₴<small>15 ₴/шт у лоті</small></span>
         </div>
         <div class="price-row" data-reveal>
           <h3>Mini App, інтеграції, платежі</h3>
           <p>Telegram WebApp, підключення оплати (Telegram Stars, ЮKassa, СБП), CRM, таблиці, API.</p>
           <span class="term">7–14 днів</span>
-          <span class="cost">від 5&nbsp;900 ₽<small>149 ₽/шт у лоті</small></span>
+          <span class="cost">від 3&nbsp;000&nbsp;₴<small>75 ₴/шт у лоті</small></span>
         </div>
         <div class="price-row" data-reveal>
           <h3>Доопрацювання та ремонт бота</h3>
           <p>Виправлення помилок, нові кнопки та розділи, оновлення залежностей, перенесення на інший сервер.</p>
           <span class="term">1–2 дні</span>
-          <span class="cost">від 790 ₽<small>39 ₽/шт у лоті</small></span>
+          <span class="cost">від 400 ₴<small>20 ₴/шт у лоті</small></span>
         </div>
         <div class="price-row" data-reveal>
           <h3>Запуск бота на VPS 24/7</h3>
           <p>Встановлення та налаштування бота, автозапуск systemd, логи, інструкція з керування.</p>
           <span class="term">1 день</span>
-          <span class="cost">від 590 ₽<small>29 ₽/шт у лоті</small></span>
+          <span class="cost">від 300 ₴<small>15 ₴/шт у лоті</small></span>
         </div>
         <div class="price-row" data-reveal>
           <h3>Готові сорси</h3>
           <p>Бот-магазин з автовидачею та парсер-моніторинг: код, README, .env.example, ліцензійний ключ, оновлення 3 місяці.</p>
           <span class="term">автовидача</span>
-          <span class="cost">490 / 690 ₽<small>лоти на FunPay</small></span>
+          <span class="cost">250 / 350 ₴<small>лоти на FunPay</small></span>
         </div>
       </div>
-      <p class="price-note">У лоті вказана стартова ціна за одну одиницю: підсумкова сума набирається кількістю одиниць під обсяг роботи. Оплата та листування — лише всередині FunPay.</p>
+      <p class="price-note">У лоті вказана стартова ціна за одну одиницю: підсумкова сума набирається кількістю одиниць під обсяг роботи. Лоти на FunPay мають ціну в рублях, тож суми в гривнях тут орієнтовні й залежать від курсу на день оплати. Оплата та листування — лише всередині FunPay.</p>
       <div class="estimate-panel" data-estimate data-reveal
-        data-from="від" data-days-unit="дн." data-currency="₽"
+        data-from="від" data-days-unit="дн." data-currency="₴"
         data-copy-intro="Вітаю! Потрібен Telegram-бот / автоматизація." data-copy-total="Орієнтир" data-copy-footer="Точну суму та строк підтвердимо в чаті FunPay."
         data-copied="Скопійовано — вставте в чат FunPay" data-fail="Не вдалося скопіювати — виділіть текст вручну.">
         <div class="estimate-head">
@@ -548,45 +551,45 @@ funpay-raise.timer 00/4:10:00
         <div class="estimate-grid">
           <div class="estimate-options" role="group" aria-label="Що потрібно зробити">
             <label class="est-opt">
-              <input type="checkbox" data-est-item data-label="Telegram-бот на замовлення" data-price="790" data-days-min="1" data-days-max="2" data-price-text="від 790 ₽">
+              <input type="checkbox" data-est-item data-label="Telegram-бот на замовлення" data-price="400" data-days-min="1" data-days-max="2" data-price-text="від 400 ₴">
               <span class="est-box" aria-hidden="true"></span>
               <span class="est-name">Telegram-бот на замовлення<small>меню, команди, SQLite, адмінка</small></span>
-              <span class="est-cost">від 790 ₽</span>
+              <span class="est-cost">від 400 ₴</span>
             </label>
             <label class="est-opt">
-              <input type="checkbox" data-est-item data-label="Бот-магазин з автовидачею" data-price="2900" data-days-min="3" data-days-max="5" data-price-text="від 2 900 ₽" checked>
+              <input type="checkbox" data-est-item data-label="Бот-магазин з автовидачею" data-price="1500" data-days-min="3" data-days-max="5" data-price-text="від 1 500 ₴" checked>
               <span class="est-box" aria-hidden="true"></span>
               <span class="est-name">Бот-магазин з автовидачею<small>каталог, склад, ключі, статистика</small></span>
-              <span class="est-cost">від 2 900 ₽</span>
+              <span class="est-cost">від 1 500 ₴</span>
             </label>
             <label class="est-opt">
-              <input type="checkbox" data-est-item data-label="Парсер і моніторинг" data-price="1490" data-days-min="1" data-days-max="3" data-price-text="від 1 490 ₽">
+              <input type="checkbox" data-est-item data-label="Парсер і моніторинг" data-price="750" data-days-min="1" data-days-max="3" data-price-text="від 750 ₴">
               <span class="est-box" aria-hidden="true"></span>
               <span class="est-name">Парсер і моніторинг<small>ціни, наявність, звіти в Telegram</small></span>
-              <span class="est-cost">від 1 490 ₽</span>
+              <span class="est-cost">від 750 ₴</span>
             </label>
             <label class="est-opt">
-              <input type="checkbox" data-est-item data-label="Mini App, інтеграції, платежі" data-price="5900" data-days-min="7" data-days-max="14" data-price-text="від 5 900 ₽">
+              <input type="checkbox" data-est-item data-label="Mini App, інтеграції, платежі" data-price="3000" data-days-min="7" data-days-max="14" data-price-text="від 3 000 ₴">
               <span class="est-box" aria-hidden="true"></span>
               <span class="est-name">Mini App, інтеграції, платежі<small>WebApp, оплата, CRM, API</small></span>
-              <span class="est-cost">від 5 900 ₽</span>
+              <span class="est-cost">від 3 000 ₴</span>
             </label>
             <label class="est-opt">
-              <input type="checkbox" data-est-item data-label="Доопрацювання та ремонт бота" data-price="790" data-days-min="1" data-days-max="2" data-price-text="від 790 ₽">
+              <input type="checkbox" data-est-item data-label="Доопрацювання та ремонт бота" data-price="400" data-days-min="1" data-days-max="2" data-price-text="від 400 ₴">
               <span class="est-box" aria-hidden="true"></span>
               <span class="est-name">Доопрацювання та ремонт бота<small>помилки, нові кнопки, перенесення</small></span>
-              <span class="est-cost">від 790 ₽</span>
+              <span class="est-cost">від 400 ₴</span>
             </label>
             <label class="est-opt">
-              <input type="checkbox" data-est-item data-label="Запуск бота на VPS 24/7" data-price="590" data-days-min="1" data-days-max="1" data-price-text="від 590 ₽">
+              <input type="checkbox" data-est-item data-label="Запуск бота на VPS 24/7" data-price="300" data-days-min="1" data-days-max="1" data-price-text="від 300 ₴">
               <span class="est-box" aria-hidden="true"></span>
               <span class="est-name">Запуск бота на VPS 24/7<small>systemd, логи, інструкція</small></span>
-              <span class="est-cost">від 590 ₽</span>
+              <span class="est-cost">від 300 ₴</span>
             </label>
           </div>
           <aside class="estimate-out" aria-live="polite">
             <p class="estimate-kicker">орієнтир</p>
-            <div class="est-total"><span>Вартість</span><strong data-est-total>від 2 900 ₽</strong></div>
+            <div class="est-total"><span>Вартість</span><strong data-est-total>від 1 500 ₴</strong></div>
             <div class="est-total"><span>Строк</span><strong data-est-days>3–5 дн.</strong></div>
             <p class="est-empty" data-est-empty hidden>Позначте хоча б один пункт.</p>
             <div class="est-actions">

@@ -273,6 +273,9 @@
     function fmtNum(n) {
       return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
     }
+    function fmtMoney(n) {
+      return '$€£'.indexOf(CURRENCY) !== -1 ? CURRENCY + fmtNum(n) : fmtNum(n) + '\u00A0' + CURRENCY;
+    }
     function dayRange(min, max) {
       return (min === max ? String(min) : min + '–' + max) + ' ' + UNIT;
     }
@@ -294,7 +297,7 @@
         minSum += parseInt(i.getAttribute('data-days-min'), 10) || 0;
         maxSum += parseInt(i.getAttribute('data-days-max'), 10) || 0;
       });
-      var tail = totalLabel + ': ' + FROM + ' ' + fmtNum(sum) + ' ' + CURRENCY;
+      var tail = totalLabel + ': ' + FROM + ' ' + fmtMoney(sum);
       if (minSum) tail += ' · ' + dayRange(minSum, maxSum);
       return [intro, lines.join('\n'), tail + (footer ? '\n' + footer : '')].join('\n\n');
     }
@@ -311,7 +314,7 @@
         maxSum += parseInt(i.getAttribute('data-days-max'), 10) || 0;
       });
       if (sel.length) {
-        if (totalEl) totalEl.textContent = FROM + ' ' + fmtNum(sum) + ' ' + CURRENCY;
+        if (totalEl) totalEl.textContent = FROM + ' ' + fmtMoney(sum);
         if (daysEl) daysEl.textContent = dayRange(minSum, maxSum);
         if (emptyEl) emptyEl.hidden = true;
       } else {
